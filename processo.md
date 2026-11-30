@@ -106,3 +106,189 @@ Por exemplo, dar prioridade ao software funcional não significa abandonar a doc
 No Scrum Guide 2020, o termo «papéis» foi substituído por «responsabilidades» (accountabilities), para enfatizar aquilo pelo qual cada membro da equipa é responsável e os resultados que deve garantir, em vez de apenas definir uma posição ou função dentro do grupo. Esta mudança permite maior flexibilidade na forma como as tarefas são executadas, mantendo claras as responsabilidades do Product Owner, Scrum Master e Developers. Assim, cada membro pode contribuir de diferentes formas para o projecto, mas deve garantir o cumprimento da sua responsabilidade, sendo toda a Scrum Team responsável pela criação de um incremento de produto valioso e funcional.
 </p>
 
+## EVENTOS
+
+### ACTIVIDADE 3 – EVENTOS ADAPTADOS À VOSSA SPRINT
+
+<p>
+As sprints do projecto da Caderneta Digital têm a duração de <strong>4 dias reais</strong> (correspondentes a <strong>2 semanas simuladas</strong>). A tabela seguinte apresenta os cinco eventos oficiais definidos no <em>Scrum Guide 2020</em> e a adaptação escolhida pelo nosso grupo.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Evento</th>
+            <th>Propósito</th>
+            <th>Quem participa</th>
+            <th>Duração máxima no Guia (sprint de 1 mês)</th>
+            <th>Duração escolhida pelo grupo (sprint de 4 dias)</th>
+            <th>O que sai do evento</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Sprint</strong></td>
+            <td>Contentor fixo onde decorrem todos os outros eventos e o trabalho necessário para atingir o Objectivo do Produto.</td>
+            <td>Toda a Scrum Team (Product Owner, Scrum Master e Developers).</td>
+            <td>1 mês ou menos.</td>
+            <td>4 dias reais (2 semanas simuladas).</td>
+            <td>Um Incremento utilizável e verificado, marcado no fim com a etiqueta Git <code>sprint-N</code>.</td>
+        </tr>
+        <tr>
+            <td><strong>Planeamento da Sprint (Sprint Planning)</strong></td>
+            <td>Definir porque a sprint é valiosa (Objectivo da Sprint), o que pode ser concluído e como o trabalho escolhido será realizado.</td>
+            <td>Toda a Scrum Team.</td>
+            <td>Máximo de 8 horas.</td>
+            <td>30 a 45 minutos (no 1.º dia da sprint).</td>
+            <td>Objectivo da Sprint e Lista da Sprint (<em>issues</em> escolhidas no quadro e registadas em <code>sprints/sprint-N.md</code>).</td>
+        </tr>
+        <tr>
+            <td><strong>Reunião Diária (Daily Scrum)</strong></td>
+            <td>Inspecionar o progresso em direcção ao Objectivo da Sprint e adaptar o plano de trabalho para as próximas 24 horas.</td>
+            <td>Developers (incluindo o PO e o SM, uma vez que também participam activamente em tarefas da sprint).</td>
+            <td>Máximo de 15 minutos (independentemente da duração da sprint).</td>
+            <td>5 a 10 minutos, em formato escrito (3 linhas por membro por dia, registadas no próprio dia em <code>sprints/sprint-N.md</code>).</td>
+            <td>Plano accionável para o dia de trabalho e identificação imediata de impedimentos.</td>
+        </tr>
+        <tr>
+            <td><strong>Revisão da Sprint (Sprint Review)</strong></td>
+            <td>Inspecionar o resultado da sprint (Incremento funcional) com as partes interessadas e determinar adaptações futuras.</td>
+            <td>Scrum Team e partes interessadas (coordenador de turno / professor).</td>
+            <td>Máximo de 4 horas.</td>
+            <td>20 a 30 minutos (no 4.º dia da sprint) + envio de demonstração curta (imagens ou vídeo de 1 a 2 min) ao coordenador.</td>
+            <td>Retorno (feedback) registado em <code>sprints/sprint-N.md</code> e Lista do Produto (Product Backlog) revista/adaptada.</td>
+        </tr>
+        <tr>
+            <td><strong>Retrospectiva da Sprint (Sprint Retrospective)</strong></td>
+            <td>Planear formas de aumentar a qualidade e a eficácia da equipa relativamente a pessoas, interacções, processos, ferramentas e Definição de Pronto.</td>
+            <td>Toda a Scrum Team.</td>
+            <td>Máximo de 3 horas.</td>
+            <td>20 a 30 minutos (no 4.º dia da sprint, logo após a Revisão).</td>
+            <td>Acções concretas de melhoria para a sprint seguinte registadas em <code>sprints/sprint-N.md</code> e actualização da secção «Desafio a vigiar» do <code>processo.md</code>.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Justificação das durações e adaptações
+
+<p>
+Segundo o <em>Scrum Guide 2020</em>, os eventos de uma sprint com duração inferior a um mês têm normalmente durações proporcionalmente menores (à excepção da Reunião Diária, cujo limite máximo é sempre de 15 minutos). Como cada sprint deste laboratório dura apenas 4 dias reais numa simulação pedagógica, optámos por durações curtas e objectivas (30–45 minutos para o Planeamento e 20–30 minutos para a Revisão e para a Retrospectiva) de modo a manter o ritmo sem consumir tempo excessivo de desenvolvimento.
+</p>
+
+<p>
+A adopção da <strong>Reunião Diária em formato escrito</strong> (três linhas por membro — o que fez, o que vai fazer e que impedimentos tem — registadas no próprio dia em <code>sprints/sprint-N.md</code> através de Pull Request) justifica-se pelos horários académicos distintos dos membros e garante transparência verificável no GitHub, respeitando a flexibilidade prevista no <em>Scrum Guide 2020</em> quanto à estrutura da Daily Scrum. Por fim, realizar a <strong>Revisão e a Retrospectiva na mesma sessão</strong> no último dia da sprint evita dispersão, mantendo porém os dois momentos claramente separados: primeiro inspecionamos o produto e o feedback do coordenador (Revisão) e só depois analisamos o processo e as melhorias da equipa (Retrospectiva).
+</p>
+
+<p><em>Fonte: SCHWABER, K.; SUTHERLAND, J. The Scrum Guide, 2020, secção «Scrum Events» (scrumguides.org).</em></p>
+
+## OBJECTIVO DO PRODUTO E DEFINIÇÃO DE PRONTO
+
+### ACTIVIDADE 4 – ARTEFACTOS E COMPROMISSOS
+
+<!-- Espaço reservado para Rodolfo Guzman (Product Owner) preencher a Actividade 4 -->
+*(A preencher na Actividade 4 — Rodolfo Guzman)*
+
+## REGRAS DO QUADRO
+
+### ACTIVIDADE 5 – PRÁTICAS DO KANBAN NO VOSSO QUADRO
+
+### As três práticas do Kanban aplicadas ao GitHub Projects
+
+<p>
+De acordo com o <em>The Kanban Guide (2020)</em>, o Kanban baseia-se em três práticas fundamentais, aplicadas no nosso quadro do GitHub Projects da seguinte forma:
+</p>
+
+<ol>
+    <li><strong>Definir e visualizar o fluxo de trabalho (Defining and visualizing a workflow):</strong> o trabalho da Caderneta Digital é representado por <em>issues</em> organizadas em colunas explícitas no quadro Kanban (<code>A fazer</code>, <code>Em curso</code>, <code>Em revisão</code> e <code>Concluído</code>), com o campo de iteração (<code>Sprint 1</code> a <code>Sprint 5</code>) e duas vistas dedicadas (<em>«Lista do produto»</em> e <em>«Sprint actual»</em>), permitindo a qualquer membro ver imediatamente o estado de cada tarefa.</li>
+    <li><strong>Gerir activamente os itens no fluxo de trabalho (Actively managing items in a workflow):</strong> definimos um limite de trabalho em curso (WIP) na coluna <code>Em curso</code>, atribuímos responsáveis claros a cada <em>issue</em> e acompanhamos diariamente os itens parados ou bloqueados para garantir que as tarefas fluem até à conclusão em vez de ficarem acumuladas.</li>
+    <li><strong>Melhorar o fluxo de trabalho (Improving a workflow):</strong> no final de cada sprint calculamos as quatro medidas de fluxo (trabalho em curso máximo, débito, idade do item mais antigo ainda em curso e tempo de ciclo) e analisamos esses dados na Retrospectiva para ajustar políticas, limites e divisão de tarefas na sprint seguinte.</li>
+</ol>
+
+### Descrição das colunas do fluxo
+
+<table>
+    <thead>
+        <tr>
+            <th>Coluna</th>
+            <th>Significado de um item estar nesta coluna</th>
+            <th>Limite WIP</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>A fazer</strong></td>
+            <td><em>Issues</em> já definidas e priorizadas para a sprint (com critérios de aceitação), prontas a ser iniciadas assim que um membro tenha capacidade disponível.</td>
+            <td>Sem limite</td>
+        </tr>
+        <tr>
+            <td><strong>Em curso</strong></td>
+            <td><em>Issues</em> que estão activamente a ser trabalhadas por um membro num ramo (<em>branch</em>) próprio no Git (desenvolvimento, testes ou documentação).</td>
+            <td><strong>Máximo 4 itens</strong></td>
+        </tr>
+        <tr>
+            <td><strong>Em revisão</strong></td>
+            <td><em>Issues</em> cujo trabalho foi concluído no ramo e já têm um pedido de integração (<em>Pull Request</em>) aberto com <code>Closes #n</code>, a aguardar revisão e aprovação de outro colega.</td>
+            <td>Sem limite rígido (prioridade máxima de revisão)</td>
+        </tr>
+        <tr>
+            <td><strong>Concluído</strong></td>
+            <td><em>Issues</em> cujo Pull Request foi revisto, aprovado e integrado na <code>main</code>, cumprindo todos os critérios de aceitação e a Definição de Pronto do grupo.</td>
+            <td>Sem limite</td>
+        </tr>
+    </tbody>
+</table>
+
+### Justificação do limite de trabalho em curso (WIP)
+
+<p>
+Definimos o <strong>limite de 4 itens na coluna «Em curso»</strong> por sermos uma equipa de <strong>4 membros</strong> em que todos (Developers, Product Owner e Scrum Master) contribuem activamente em tarefas técnicas e documentais. Este limite corresponde a, no máximo, <strong>1 tarefa em curso por membro em simultâneo</strong>, evitando a troca constante de contexto (<em>multitasking</em>), impedindo que sejam abertas várias tarefas sem concluir nenhuma e incentivando os membros a ajudar na revisão de Pull Requests na coluna «Em revisão» antes de puxarem uma nova <em>issue</em>. Caso se verifique nas medidas de fluxo que os itens demoram demasiado tempo em revisão, o grupo poderá reduzir este limite (por exemplo, para 3) numa retrospectiva futura.
+</p>
+
+### Imagem do quadro Kanban e evidências (Actividade 5 e Actividade 9)
+
+<p>
+<strong>Quadro público no GitHub Projects:</strong> <a href="https://github.com/users/Bellbelliones/projects/1">Caderneta Digital (GitHub Projects)</a>
+</p>
+
+#### Vista «Sprint actual» (colunas do fluxo e limite WIP = 4 em «Em curso»)
+
+![Vista Sprint actual no GitHub Projects](docs/img/quadro-sprint-actual.png)
+
+#### Vista «Lista do produto» (todas as issues ordenadas)
+
+![Vista Lista do produto no GitHub Projects](docs/img/quadro-lista-produto.png)
+
+#### Campo de iteração «Sprint» (Sprints 1 a 5 com as datas do calendário)
+
+![Campo de iteração Sprint no GitHub Projects](docs/img/quadro-iteracoes.png)
+
+<p><em>Fontes: VACANTI, D.; COLEMAN, J. The Kanban Guide, 2020 (kanbanguides.org); GitHub Docs: «Customizing the board layout» (docs.github.com).</em></p>
+
+## DESAFIO A VIGIAR
+
+### ACTIVIDADE 6 – O QUE DIZ A INVESTIGAÇÃO SOBRE O KANBAN
+
+<!-- Espaço reservado para Briana Vicente preencher a Actividade 6 -->
+*(A preencher na Actividade 6 — Briana Vicente)*
+
+## COMO COMBINAMOS O SCRUM E O KANBAN
+
+### ACTIVIDADE 7 – SCRUM E KANBAN EM CONJUNTO
+
+<!-- Espaço reservado para Elizandra Manuel preencher a Actividade 7 -->
+*(A preencher na Actividade 7 — Elizandra Manuel)*
+
+## FERRAMENTAS
+
+<!-- Espaço reservado para Elizandra Manuel preencher a secção Ferramentas (Actividade 7) -->
+*(A preencher na Actividade 7 — Elizandra Manuel)*
+
+## REGRAS DE USO DA IA
+
+### ACTIVIDADE 8 – VERIFICAR A INTELIGÊNCIA ARTIFICIAL
+
+<!-- Espaço reservado para Briana Vicente preencher a Actividade 8 -->
+*(A preencher na Actividade 8 — Briana Vicente)*
+
+
+
