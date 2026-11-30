@@ -302,8 +302,37 @@ Definimos o <strong>limite de 4 itens na coluna «Em curso»</strong> por sermos
 
 ### ACTIVIDADE 6 – O QUE DIZ A INVESTIGAÇÃO SOBRE O KANBAN
 
-<!-- Espaço reservado para Briana Vicente preencher a Actividade 6 -->
-*(A preencher na Actividade 6 — Briana Vicente)*
+Segundo Ahmad, Markkula e Oivo (2013), na revisão sistemática da literatura intitulada *Kanban in Software Development: A Systematic Literature Review*, a utilização do Kanban no desenvolvimento de software apresenta vários benefícios e desafios.
+
+#### BENEFÍCIOS
+
+Entre os benefícios identificados, destaca-se a melhoria da comunicação e coordenação entre os membros da equipa, uma vez que a visualização das tarefas permite acompanhar o trabalho e compreender o estado de cada actividade.
+
+Outro benefício é a melhoria do tempo de entrega do software (*Lead Time*), contribuindo para um fluxo de trabalho mais eficiente.
+
+#### DESAFIOS
+
+No entanto, a investigação também identificou desafios, nomeadamente a falta de conhecimento e formação especializada na utilização do Kanban e questões organizacionais que podem dificultar a sua implementação.
+
+#### APLICAÇÃO AO NOSSO PROJECTO: CADERNETA DIGITAL
+
+No nosso projecto, a Caderneta Digital, esperamos enfrentar o desafio da falta de conhecimento e experiência na utilização do Kanban.
+
+Para reduzir esse desafio, iremos:
+
+- Estabelecer regras claras para o quadro Kanban no GitHub Projects;
+- Definir responsabilidades;
+- Limitar as tarefas em curso;
+- Realizar reuniões curtas de acompanhamento;
+- Consultar documentação de apoio.
+
+Assim, procuraremos melhorar a organização, a comunicação e a colaboração entre os membros do grupo.
+
+#### REFERÊNCIA
+
+Ahmad, M. O.; Markkula, J.; Oivo, M. (2013). *Kanban in Software Development: A Systematic Literature Review*. 39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA).
+
+**DOI:** [10.1109/SEAA.2013.28 (https://doi.org/10.1109/SEAA.2013.28)
 
 ## COMO COMBINAMOS O SCRUM E O KANBAN
 
