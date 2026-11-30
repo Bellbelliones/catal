@@ -183,7 +183,41 @@ A adopção da <strong>Reunião Diária em formato escrito</strong> (três linha
 
 ## OBJECTIVO DO PRODUTO E DEFINIÇÃO DE PRONTO
 
-### ACTIVIDADE 4 – ARTEFACTOS E COMPROMISSOS
+## ACTIVIDADE 4 – ARTEFACTOS E COMPROMISSOS
+
+### Objectivo do Produto (Product Goal)
+
+Desenvolver uma aplicação web responsiva, denominada Caderneta Digital do Coordenador de Turno, que centralize e facilite a gestão e o acompanhamento da informação escolar, permitindo ao coordenador gerir alunos, turmas, ocorrências disciplinares, medidas aplicadas e consultar o histórico individual dos alunos, reduzindo a dispersão da informação e melhorando a organização e o acompanhamento dos casos escolares.
+
+### Objectivo da Sprint 1 (Sprint Goal)
+
+Estabelecer a base organizacional e metodológica do projecto Caderneta Digital, compreendendo o enunciado e as fontes de referência, definindo as responsabilidades da equipa e iniciando a aplicação dos valores do Manifesto Ágil, de modo a preparar o grupo para o desenvolvimento organizado do produto nas sprints seguintes.
+
+### Definição de Pronto
+
+Consideramos um incremento da Caderneta Digital pronto quando:
+
+- A funcionalidade implementada corresponde ao comportamento esperado e aos requisitos definidos para o item;
+- O código foi implementado e integrado no projecto, sem quebrar as funcionalidades anteriormente concluídas;
+- Foram realizados testes e os resultados confirmam o funcionamento esperado;
+- Não existem erros críticos que impeçam a utilização da funcionalidade;
+- A interface é utilizável no computador e no telemóvel, respeitando os requisitos de responsividade e acessibilidade definidos para o projecto;
+- O trabalho foi revisto por outro membro do grupo através de um Pull Request;
+- A documentação necessária para compreender ou executar a funcionalidade foi actualizada, quando aplicável.
+
+Um item só será considerado concluído quando todos os critérios aplicáveis forem cumpridos.
+
+### Explicação dos artefactos e compromissos
+
+No Scrum, os artefactos representam trabalho ou valor e são concebidos para maximizar a transparência, permitindo que todos tenham uma base comum para inspeccionar e adaptar o trabalho. Cada artefacto possui um compromisso associado para reforçar a transparência e o foco no progresso. (The Scrum Guide 2020, p. 11).
+
+O Product Backlog tem como compromisso a Meta do Produto, que descreve um estado futuro do produto e serve de alvo para o planeamento do Scrum Team. (The Scrum Guide 2020, p. 12).
+
+O Sprint Backlog tem como compromisso a Meta da Sprint, que representa o objectivo único da Sprint, criando coerência e foco e incentivando o Scrum Team a trabalhar em conjunto. (The Scrum Guide 2020, p. 13).
+
+O Incremento tem como compromisso a Definição de Pronto, que estabelece formalmente o estado em que o incremento cumpre as medidas de qualidade exigidas. Este compromisso permite que todos tenham um entendimento comum sobre o trabalho que pode ser considerado concluído. (The Scrum Guide 2020, pp. 13–14).
+
+Caso um item do Product Backlog não cumpra a Definição de Pronto no final da Sprint, não pode ser considerado parte de um incremento concluído, não pode ser liberado nem apresentado como concluído na Sprint Review. Em vez disso, retorna ao Product Backlog para consideração futura. (The Scrum Guide 2020, p. 13).
 
 <!-- Espaço reservado para Rodolfo Guzman (Product Owner) preencher a Actividade 4 -->
 *(A preencher na Actividade 4 — Rodolfo Guzman)*
