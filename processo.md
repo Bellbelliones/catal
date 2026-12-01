@@ -337,14 +337,39 @@ Ahmad, M. O.; Markkula, J.; Oivo, M. (2013). *Kanban in Software Development: A 
 ## COMO COMBINAMOS O SCRUM E O KANBAN
 
 ### ACTIVIDADE 7 – SCRUM E KANBAN EM CONJUNTO
+No desenvolvimento do projecto Caderneta Digital do Coordenador de Turno, a equipa decidiu combinar as metodologias Scrum e Kanban, aproveitando as características de cada uma para organizar, distribuir e acompanhar as actividades.
 
-<!-- Espaço reservado para Elizandra Manuel preencher a Actividade 7 -->
-*(A preencher na Actividade 7 — Elizandra Manuel)*
+O Scrum é utilizado como estrutura principal de organização do trabalho. A equipa divide o desenvolvimento em Sprints, que correspondem a períodos de trabalho com objectivos definidos. Em cada Sprint são realizadas actividades de planeamento, reuniões diárias (Daily Scrum), revisão dos resultados (Sprint Review) e retrospectiva (Sprint Retrospective), permitindo acompanhar o progresso e identificar possíveis melhorias.
+
+O Kanban é utilizado para visualizar e acompanhar o fluxo das tarefas. Através de um quadro no GitHub Projects, as actividades são organizadas em colunas que permitem identificar as tarefas por realizar, em execução e concluídas. Cada tarefa pode ser representada por uma Issue, atribuída a um membro da equipa e associada à respectiva Sprint.
+
+A combinação das duas metodologias permite que a equipa tenha um planeamento organizado através do Scrum e, simultaneamente, uma visão clara do estado de cada actividade através do Kanban. Desta forma, é possível acompanhar o trabalho individual e colectivo, identificar atrasos, evitar a acumulação de tarefas em execução e promover uma melhor colaboração entre os membros.
+
+Assim, o Scrum orienta a organização do trabalho por Sprints, enquanto o Kanban facilita a gestão visual e contínua das tarefas ao longo do desenvolvimento do projecto.
+
 
 ## FERRAMENTAS
+Para apoiar a organização, o desenvolvimento e o acompanhamento do projecto, a equipa utilizará as seguintes ferramentas e tecnologias:
 
-<!-- Espaço reservado para Elizandra Manuel preencher a secção Ferramentas (Actividade 7) -->
-*(A preencher na Actividade 7 — Elizandra Manuel)*
+1. GitHub
+O GitHub é a plataforma utilizada para alojar o repositório do projecto e facilitar o trabalho colaborativo. Através desta plataforma, os membros podem partilhar código e documentação, criar Issues, abrir Pull Requests e realizar revisões das contribuições dos colegas antes de integrar as alterações no ramo principal (main).
+
+2. GitHub Projects
+O GitHub Projects é utilizado para implementar o quadro Kanban da equipa. Permite organizar as tarefas, acompanhar o seu estado, atribuí-las aos respectivos responsáveis e associá-las às Sprints. O quadro facilita a visualização do progresso do projecto e o controlo do trabalho em curso.
+
+3. React com TypeScript
+React com TypeScript será utilizado no desenvolvimento do Front-End da aplicação. React permite construir a interface através de componentes reutilizáveis, enquanto TypeScript acrescenta tipagem estática, ajudando a identificar erros e a organizar o código.
+
+4. Supabase
+O Supabase será utilizado como serviço de base de dados online, permitindo armazenar e gerir os dados necessários ao funcionamento da aplicação.
+
+5. Netlify
+O Netlify será utilizado para a hospedagem gratuita da aplicação, permitindo disponibilizar a versão publicada online.
+
+CONCLUSÃO
+
+A utilização conjunta destas ferramentas e tecnologias permite melhorar a organização, a colaboração e o acompanhamento do projecto. O Scrum estrutura o trabalho em Sprints e o Kanban permite visualizar o fluxo das tarefas. O GitHub apoia a colaboração e o alojamento do repositório, enquanto o GitHub Projects facilita a gestão visual do trabalho. React com TypeScript, Supabase e Netlify serão utilizados, respectivamente, no desenvolvimento do Front-End, na gestão da base de dados online e na hospedagem da aplicação.
+
 
 ## REGRAS DE USO DA IA
 
