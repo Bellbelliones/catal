@@ -339,7 +339,7 @@ Ahmad, M. O.; Markkula, J.; Oivo, M. (2013). *Kanban in Software Development: A 
 ### ACTIVIDADE 7 – SCRUM E KANBAN EM CONJUNTO
 
 <!-- Espaço reservado para Elizandra Manuel preencher a Actividade 7 -->
-*(A preencher na Actividade 7 — Elizandra Manuel)*
+*(A preencher na Actividade 7 — Elizandra Manuel )*
 
 ## FERRAMENTAS
 
