@@ -332,7 +332,10 @@ Assim, procuraremos melhorar a organização, a comunicação e a colaboração 
 
 Ahmad, M. O.; Markkula, J.; Oivo, M. (2013). *Kanban in Software Development: A Systematic Literature Review*. 39th Euromicro Conference on Software Engineering and Advanced Applications (SEAA).
 
-**DOI:** [10.1109/SEAA.2013.28 (https://doi.org/10.1109/SEAA.2013.28)
+**DOI:** [10.1109/SEAA.2013.28](https://doi.org/10.1109/SEAA.2013.28)
+
+#### ACOMPANHAMENTO NAS RETROSPECTIVAS
+- **Retrospectiva da Sprint 2 (01/12/2026):** O desafio confirmou-se na prática — o quadro Kanban foi configurado com regras claras e limite WIP = 4, mas as *issues* da Actividade 10 não foram lançadas a tempo de medir o fluxo nesta sprint. **Acção adoptada para a Sprint 3:** lançar todas as *issues* logo no dia 02/12 antes de iniciar o código e exigir que cada Pull Request feche a respectiva *issue* (`Closes #n`) com movimentação diária no quadro.
 
 ## COMO COMBINAMOS O SCRUM E O KANBAN
 
