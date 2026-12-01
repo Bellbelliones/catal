@@ -55,8 +55,8 @@
 |---|---|---|
 | **Milicrisney dos Santos** | Registo da Sprint 1 (PR #1), Actividades 3 e 5 no `processo.md` + quadro Kanban público (Act. 9) + arranque da Sprint 2 (PR #2) e encerramento da Sprint 2 (`docs/sprint-2-fecho-01-12`). | Reviu e integrou PR #3 (Briana — Act. 6) e PR #4 (Elizandra — Act. 7). |
 | **Rodolfo Guzman** | Actividade 4 no `processo.md` (commit `1df8c5d`) e levantamento de requisitos da Actividade 10. | Reviu e integrou PR #1, PR #2 (Milicrisney) e PR #5 (Briana). |
-| **Briana Vicente** | Actividade 6 no `processo.md` (PR #3) e Actividade 8 no `processo.md` (PR #5). | Revisão solicitada neste PR de encerramento da Sprint 2 (a registar/reforçar na Sprint 3). |
-| **Elizandra Manuel** | Actividade 7 no `processo.md` (PR #4), Diagrama de Casos de Uso (Act. 10) e `README.md` inicial (commit `84fbf9b`). | Revisão solicitada neste PR de encerramento da Sprint 2 (a registar/reforçar na Sprint 3). |
+| **Briana Vicente** | Actividade 6 no `processo.md` (PR #3) e Actividade 8 no `processo.md` (PR #5). | Reviu e integrou PR #6 (Milicrisney — encerramento da Sprint 2). |
+| **Elizandra Manuel** | Actividade 7 no `processo.md` (PR #4), Diagrama de Casos de Uso (Act. 10) e `README.md` inicial (commit `84fbf9b`). | Reviu e integrou PR #7 (Milicrisney — `.gitignore` e registo de revisões da Sprint 2). |
 
 ---
 
