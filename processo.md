@@ -375,8 +375,84 @@ A utilização conjunta destas ferramentas e tecnologias permite melhorar a orga
 
 ### ACTIVIDADE 8 – VERIFICAR A INTELIGÊNCIA ARTIFICIAL
 
-<!-- Espaço reservado para Briana Vicente preencher a Actividade 8 -->
-*(A preencher na Actividade 8 — Briana Vicente)*
+
+# Actividade 8: Verificar a Inteligência Artificial
+
+**Ferramenta utilizada:** ChatGPT  
+**Data:** 1 de Dezembro de 2026
+
+## Pergunta feita à Inteligência Artificial
+
+Quais são os papéis do Scrum e os seus eventos?
+
+## Resposta obtida pela IA
+1. Quais são os papéis do Scrum?
+
+De acordo com o Scrum Guide 2020, o Scrum Team é constituído por três responsabilidades:
+
+* Product Owner: responsável por maximizar o valor do produto e gerir eficazmente o Product Backlog.
+* 
+* Scrum Master: responsável por estabelecer o Scrum conforme definido no Guia, ajudando a equipa a compreender e aplicar corretamente o Scrum.
+* 
+* Developers: responsáveis por criar um Incremento utilizável em cada Sprint, planear o trabalho, garantir a qualidade e adaptar diariamente o plano para atingir a Meta da Sprint.
+
+2. Quais são os eventos do Scrum?
+
+O Scrum possui cinco eventos:
+
+* Sprint: evento de duração fixa, de um mês ou menos, que contém todos os outros eventos Scrum.
+* 
+* Sprint Planning: reunião que inicia a Sprint e define por que a Sprint é valiosa, o que pode ser feito e como o trabalho será realizado.
+* 
+* Daily Scrum: evento diário de 15 minutos para os Developers inspeccionarem o progresso em direcção à Meta da Sprint e adaptarem o plano de trabalho.
+* 
+* Sprint Review: evento destinado a inspeccionar o resultado da Sprint e discutir possíveis adaptações futuras com os stakeholders.
+* 
+* Sprint Retrospective: evento em que a equipa analisa a Sprint e identifica melhorias para aumentar a qualidade e a eficácia do seu trabalho.
+* 
+### Responsabilidades do Scrum Team
+
+De acordo com o Scrum Guide 2020, o Scrum Team possui três responsabilidades específicas:
+
+- **Developers:** são as pessoas do Scrum Team que estão comprometidas em criar qualquer aspecto de um Incremento utilizável a cada Sprint. São responsáveis por criar o plano da Sprint, introduzir qualidade, adaptar o plano diariamente em direção à Meta da Sprint e responsabilizar-se mutuamente como profissionais.
+
+- **Product Owner:** é responsável por maximizar o valor do produto resultante do trabalho do Scrum Team e pelo gerenciamento eficaz do Product Backlog, incluindo desenvolver e comunicar a Meta do Produto, criar e comunicar os itens do Product Backlog, ordená-los e garantir a sua transparência.
+
+- **Scrum Master:** é responsável por estabelecer o Scrum conforme definido no Guia, ajudando todos a compreender a teoria e a prática do Scrum e promovendo a eficácia do Scrum Team.
+
+### Eventos do Scrum
+
+- **Sprint:** evento de duração fixa, de um mês ou menos, que contém os outros eventos Scrum e durante o qual se trabalha para atingir a Meta do Produto.
+
+- **Sprint Planning:** evento que inicia a Sprint, definindo o trabalho a realizar. Aborda três tópicos: por que a Sprint é valiosa, o que pode ser feito durante a Sprint e como o trabalho será realizado.
+
+- **Daily Scrum:** evento de 15 minutos para os Developers inspeccionarem o progresso em direção à Meta da Sprint e adaptarem o Sprint Backlog conforme necessário.
+
+- **Sprint Review:** evento para inspeccionar o resultado da Sprint e determinar adaptações futuras, em colaboração com os stakeholders.
+
+- **Sprint Retrospective:** evento para planear maneiras de aumentar a qualidade e a eficácia do Scrum Team, inspeccionando a Sprint em relação às pessoas, interações, processos, ferramentas e Definição de Pronto.
+
+## Análise da resposta obtida
+
+Após comparar a resposta da Inteligência Artificial com o Scrum Guide 2020, verificámos que a resposta está, no geral, de acordo com o Guia. Contudo, identificámos uma omissão relacionada com a duração máxima de alguns eventos Scrum, que não foi apresentada na resposta da IA.
+
+Segundo o Guia Scrum 2020:
+
+- A Sprint Planning tem um Timebox de, no máximo, oito horas para uma Sprint de um mês.
+- A Sprint Review tem um Timebox de, no máximo, quatro horas para uma Sprint de um mês.
+- A Sprint Retrospective tem um Timebox de, no máximo, três horas para uma Sprint de um mês.
+
+O Guia também estabelece que a Daily Scrum tem a duração de 15 minutos.
+
+Assim, verificámos que, embora a IA tenha explicado a finalidade dos eventos, não apresentou todas as informações relativas aos seus Timeboxes. Esta omissão foi identificada através da consulta directa do Scrum Guide 2020, nas secções Sprint Planning, Daily Scrum, Sprint Review e Sprint Retrospective.
+
+Concluímos que a Inteligência Artificial é uma ferramenta útil para obter explicações e organizar informações, mas a sua resposta deve ser verificada através de fontes oficiais, de modo a identificar possíveis omissões e garantir a precisão da informação utilizada.
+
+## Referência
+
+Schwaber, K.; Sutherland, J. (2020). *O Guia do Scrum: O Guia Definitivo para o Scrum: As Regras do Jogo*. Novembro de 2020.
+
+Fonte: https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-PortugueseBR-3.0.pdf
 
 
 
