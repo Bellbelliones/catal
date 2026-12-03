@@ -27,7 +27,22 @@
   - **Impedimentos:** A aguardar a definição final do plano e atribuição das *issues* da Sprint 3.
 
 ### Dia 03/12/2026
-*(A registar em 03/12/2026)*
+- **Milicrisney dos Santos:**
+  - **Fiz:** Criei e integrei o Setup A (PR #10 — projecto base Vite + React + TypeScript + React Router + cliente Supabase + `.env.example` + `netlify.toml` e estrutura modular de pastas/páginas); revi e integrei o PR #13 (Diagrama de Classes da Elizandra) e o PR #20 (`schema.sql` e `seed.sql` do Rodolfo); alinhei o plano geral de divisão técnica e dependências da Parte II com o grupo.
+  - **Vou fazer:** Implementar a autenticação por palavra-passe e controlo de rotas por perfil (RF01) via Pull Request, rever o PR de layout responsivo da Briana e acompanhar a movimentação das *issues* no quadro Kanban.
+  - **Impedimentos:** Nenhum.
+- **Rodolfo Guzman:**
+  - **Fiz:** Criei a etiqueta `produto-minimo`, lancei as *issues* e vinculei-as ao quadro Kanban associando-as às respectivas sprints; criei os ficheiros `supabase/schema.sql` (7 tabelas) e `supabase/seed.sql` (dados fictícios) e actualizei o `.env.example` com os dados de ligação à base de dados (PR #20); revi e integrei o PR #9 (`sprints/sprint-3.md`).
+  - **Vou fazer:** Criar `turmasService.ts` e `alunosService.ts`, adicionar políticas RLS no Supabase e rever os PRs das Issues #1 e #2.
+  - **Impedimentos:** Nenhum.
+- **Elizandra Manuel:**
+  - **Fiz:** Criei o ficheiro `src/types/database.ts` com as interfaces TypeScript correspondentes às sete tabelas da base de dados (PR #11) e adicionei o Diagrama de Classes na pasta `docs/img/` (PR #13).
+  - **Vou fazer:** Concluir a Issue #2 — CRUD de Turmas, através de Pull Request, conforme o cronograma da Sprint 3.
+  - **Impedimentos:** Nenhum.
+- **Briana Vicente:**
+  - **Fiz:** Revi e integrei os PRs #10 (Setup A) e #11 (`database.ts`); trabalhei na criação/actualização de `AppLayout.tsx`, `FormField.tsx`, `FormError.tsx`, `index.css` e `LoginPage.tsx`, na organização da navegação e rotas, na correcção de erros e nos testes de compilação.
+  - **Vou fazer:** Finalizar o ajuste do menu para dispositivos móveis, realizar os testes finais no computador e no telemóvel, rever o código, fazer o commit e abrir o Pull Request.
+  - **Impedimentos:** Nenhum.
 
 ### Dia 04/12/2026
 *(A registar em 04/12/2026)*
@@ -40,10 +55,10 @@
 ## 3. Contribuições e Revisões da Sprint
 | Membro | Contribuição na Sprint 3 (código/testes/docs + PR) | Revisão feita a um colega (PR) |
 |---|---|---|
-| **Milicrisney dos Santos** | PR #7 (`.gitignore` + actualização de revisões) e arranque de `sprints/sprint-3.md` (`docs/sprint-3-dia-02-12`). | *(A registar ao longo da Sprint 3)* |
-| **Rodolfo Guzman** | *(A actualizar ao longo da Sprint 3)* | *(A registar ao longo da Sprint 3)* |
-| **Elizandra Manuel** | PR #8 (Diagrama de Casos de Uso) e elaboração do Diagrama de Classes. | *(A registar ao longo da Sprint 3)* |
-| **Briana Vicente** | *(A actualizar ao longo da Sprint 3)* | *(A registar ao longo da Sprint 3)* |
+| **Milicrisney dos Santos** | PR #7 (`.gitignore`), PR #9 (arranque `sprint-3.md`), PR #10 (Setup A: Vite + React + TS + Supabase) e diária 03/12 (`docs/sprint-3-dia-03-12`). | Reviu e integrou PR #13 (Elizandra — Diagrama de Classes) e PR #20 (Rodolfo — `schema.sql` e `seed.sql`). |
+| **Rodolfo Guzman** | Criação da etiqueta `produto-minimo`, lançamento e ligação das *issues* no quadro Kanban e PR #20 (`supabase/schema.sql`, `seed.sql` e `.env.example`). | Reviu e integrou PR #9 (Milicrisney — `sprint-3.md`). |
+| **Elizandra Manuel** | PR #8 (Diagrama de Casos de Uso), PR #11 (`src/types/database.ts`) e PR #13 (Diagrama de Classes em `docs/img/`). | *(A registar ao longo da Sprint 3)* |
+| **Briana Vicente** | Desenvolvimento do layout responsivo e componentes acessíveis (`AppLayout`, `FormField`, `FormError`, `index.css` — PR a abrir). | Reviu e integrou PR #10 (Milicrisney — Setup A) e PR #11 (Elizandra — `database.ts`). |
 
 ---
 
