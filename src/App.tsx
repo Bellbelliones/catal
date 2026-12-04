@@ -1,6 +1,8 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { AppLayout } from './components/AppLayout';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { ROUTE_PERMISSIONS } from './lib/permissions';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { TurmasPage } from './pages/TurmasPage';
@@ -15,13 +17,58 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<DashboardPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/turmas" element={<TurmasPage />} />
-            <Route path="/alunos" element={<AlunosPage />} />
-            <Route path="/ocorrencias" element={<OcorrenciasPage />} />
-            <Route path="/medidas" element={<MedidasPage />} />
-            <Route path="/historico" element={<HistoricoAlunoPage />} />
+
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/']}>
+                  <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/turmas"
+              element={
+                <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/turmas']}>
+                  <TurmasPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/alunos"
+              element={
+                <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/alunos']}>
+                  <AlunosPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ocorrencias"
+              element={
+                <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/ocorrencias']}>
+                  <OcorrenciasPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/medidas"
+              element={
+                <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/medidas']}>
+                  <MedidasPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/historico"
+              element={
+                <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/historico']}>
+                  <HistoricoAlunoPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
       </BrowserRouter>

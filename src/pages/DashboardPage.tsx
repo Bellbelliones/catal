@@ -1,13 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { canAccessRoute, PERFIL_DESCRICAO, PERFIL_LABELS } from '../lib/permissions';
 
 const modulos = [
-  {
-    id: 'M1 · Issue #1',
-    titulo: 'Autenticação e Perfis',
-    descricao: 'Acesso com palavra-passe e permissões por perfil (Coordenador, Professor, Admin).',
-    to: '/login',
-  },
   {
     id: 'M2 · Issue #2',
     titulo: 'Gestão de Turmas',
@@ -41,28 +36,32 @@ const modulos = [
 ];
 
 export function DashboardPage() {
-  const { user, supabaseReady } = useAuth();
+  const { user, authMode } = useAuth();
+
+  if (!user) {
+    return null;
+  }
+
+  const modulosPermitidos = modulos.filter((m) => canAccessRoute(user.perfil, m.to));
 
   return (
     <section aria-labelledby="titulo-inicio">
       <div className="card">
-        <h1 id="titulo-inicio" style={{ marginTop: 0 }}>
-          Caderneta Digital do Coordenador de Turno
+        <span className="badge">{PERFIL_LABELS[user.perfil]}</span>
+        <h1 id="titulo-inicio" style={{ margin: '0.5rem 0 0.3rem' }}>
+          Bem-vindo(a), {user.nome}
         </h1>
-        <p className="muted">
-          Estrutura base em <strong>React + TypeScript + Supabase</strong> pronta para o
-          desenvolvimento dos 5 módulos do Produto Mínimo (MVP).
+        <p className="muted" style={{ marginTop: 0 }}>
+          {PERFIL_DESCRICAO[user.perfil]}
         </p>
-        <p style={{ marginBottom: 0 }}>
-          <strong>Sessão actual:</strong>{' '}
-          {user ? `${user.nome} (${user.perfil})` : 'Não autenticado'}{' '}
-          &middot; <strong>Supabase:</strong>{' '}
-          {supabaseReady ? 'Configurado' : 'A aguardar .env'}
+        <p style={{ marginBottom: 0, fontSize: '0.9rem' }}>
+          <strong>E-mail:</strong> {user.email} &middot; <strong>Modo de autenticação:</strong>{' '}
+          {authMode === 'supabase' ? 'Supabase Auth' : 'Demonstração local offline'}
         </p>
       </div>
 
       <div className="grid-cards">
-        {modulos.map((m) => (
+        {modulosPermitidos.map((m) => (
           <article key={m.id} className="card" style={{ marginBottom: 0 }}>
             <span className="badge">{m.id}</span>
             <h2 style={{ fontSize: '1.05rem', margin: '0.6rem 0 0.35rem' }}>{m.titulo}</h2>
