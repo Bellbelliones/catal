@@ -12,7 +12,6 @@ interface TurmaRegisto {
   arquivada: boolean;
   professor_id: string | null;
 }
-
 interface Professor {
   id: string;
   nome: string;
