@@ -53,7 +53,7 @@ export function DashboardPage() {
         </h1>
         <p className="muted" style={{ marginTop: 0 }}>
           {PERFIL_DESCRICAO[user.perfil]}
-        </p>
+        </p>npm run dev -- --host 0.0.0.0
         <p style={{ marginBottom: 0, fontSize: '0.9rem' }}>
           <strong>E-mail:</strong> {user.email} &middot; <strong>Modo de autenticação:</strong>{' '}
           {authMode === 'supabase' ? 'Supabase Auth' : 'Demonstração local offline'}
@@ -62,13 +62,13 @@ export function DashboardPage() {
 
       <div className="grid-cards">
         {modulosPermitidos.map((m) => (
-          <article key={m.id} className="card" style={{ marginBottom: 0 }}>
-            <span className="badge">{m.id}</span>
+          <article key={m.id} className="card dashboard-card" style={{ marginBottom: 0 }}>
+                        <span className="badge">{m.id}</span>
             <h2 style={{ fontSize: '1.05rem', margin: '0.6rem 0 0.35rem' }}>{m.titulo}</h2>
-            <p className="muted" style={{ fontSize: '0.9rem', marginTop: 0 }}>
+            <p className="muted dashboard-description" style={{ fontSize: '0.9rem', marginTop: 0 }}>
               {m.descricao}
             </p>
-            <Link to={m.to} className="btn btn-primary">
+            <Link to={m.to} className="btn btn-primary dashboard-action">
               Abrir módulo
             </Link>
           </article>
