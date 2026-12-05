@@ -2,7 +2,10 @@
 
 ## 1. Planeamento da Sprint
 - **Objectivo da Sprint 3:** Concluir a organização das *issues* e da modelação da Actividade 10, definir a divisão técnica da equipa (front-end, back-end e base de dados), estruturar o projecto base em React + TypeScript + Supabase e iniciar a implementação dos Módulos 1 (Autenticação e perfis) e 2 (Gestão de turmas e alunos).
-- **Issues escolhidas:** *(Em carregamento no GitHub Projects pelo Product Owner — a actualizar assim que as issues da Actividade 10 estiverem criadas e atribuídas à Sprint 3.)*
+- **Issues escolhidas (Sprint 3):**
+  - **#12** — Issue #1: Autenticação e perfis (Responsável: Milicrisney dos Santos)
+  - **#14** — Issue #2: Gestão de turmas (Responsável: Elizandra Manuel / apoio Rodolfo Guzman)
+  - **#15** — Issue #3: Gestão de alunos e pesquisa (Responsável: Elizandra Manuel + Rodolfo Guzman)
 
 ---
 
@@ -45,7 +48,22 @@
   - **Impedimentos:** Nenhum.
 
 ### Dia 04/12/2026
-*(A registar em 04/12/2026)*
+- **Milicrisney dos Santos:**
+  - **Fiz:** Implementei e integrei a **Issue #1 (`catal #12` — Autenticação por palavra-passe e controlo de acesso por perfil)** via PR #23 (`Closes #12`), com matriz de permissões (`permissions.ts`), `ProtectedRoute.tsx`, adaptação do menu/painel por perfil e suporte a Supabase Auth + demonstração offline fictícia; revi e integrei os PRs #22 (layout responsivo da Briana) e #26 (CRUD de Turmas da Elizandra); preparei um guia visual passo a passo de uso do quadro Kanban e `Closes #N` para a equipa e concluí o movimento da `catal #12` até «Concluído».
+  - **Vou fazer:** Acompanhar a conclusão da Issue #3 (`catal #15` — Gestão de Alunos), validar em conjunto os Módulos 1 e 2 para a 1.ª demonstração ao coordenador de turno, fechar a revisão/retrospectiva/medidas de fluxo da Sprint 3 e criar a etiqueta `sprint-3`.
+  - **Impedimentos:** Nenhum.
+- **Rodolfo Guzman:**
+  - **Fiz:** Criei os serviços `src/services/turmasService.ts` e `src/services/alunosService.ts` com funções para listar, criar e actualizar registos, além de arquivar turmas (PR #24); conferi os serviços face ao `schema.sql` e confirmei que as políticas RLS estão definidas para as sete tabelas, validando o funcionamento a partir do terminal.
+  - **Vou fazer:** Concluir, em conjunto com a Elizandra, a Issue #3 (`catal #15` — Gestão de Alunos + pesquisa por nome ou número de processo) via Pull Request (`Closes #15`).
+  - **Impedimentos:** Nenhum (testes de interface a realizar após integração completa da página de alunos).
+- **Elizandra Manuel:**
+  - **Fiz:** Concluí a Issue #2 (`catal #14` — CRUD de Turmas: criar, listar, pesquisar, editar, arquivar e eliminar com protecção contra eliminação de turmas com alunos) e estilos responsivos através de Pull Request (PR #25 e PR #26); revi e integrei o PR #21 (diária 03/12) e o PR #24 (`turmasService.ts` e `alunosService.ts`); iniciei a Issue #3 (`catal #15` — Gestão de Alunos).
+  - **Vou fazer:** Em conjunto com o Rodolfo, concluir a Issue #3 (`catal #15` — Gestão de Alunos e pesquisa por nome ou nº de processo) via Pull Request (`Closes #15`).
+  - **Impedimentos:** Nenhum.
+- **Briana Vicente:**
+  - **Fiz:** Concluí e integrei o Setup C (PR #22 — componentes acessíveis `FormField.tsx`, `FormError.tsx`, estilos responsivos para dispositivos móveis em `index.css` e actualização de `LoginPage.tsx`); revi e integrei o PR #23 (Issue #1 — Autenticação e Perfis).
+  - **Vou fazer:** Apoiar nos testes em computador e telemóvel dos Módulos 1 e 2 para a 1.ª demonstração e preparar o arranque da Issue #4 (Ocorrências) na Sprint 4.
+  - **Impedimentos:** Nenhum *(actualização consolidada pelo Scrum Master com base nas entregas registadas no GitHub)*.
 
 ### Dia 05/12/2026
 *(A registar em 05/12/2026)*
@@ -55,10 +73,10 @@
 ## 3. Contribuições e Revisões da Sprint
 | Membro | Contribuição na Sprint 3 (código/testes/docs + PR) | Revisão feita a um colega (PR) |
 |---|---|---|
-| **Milicrisney dos Santos** | PR #7 (`.gitignore`), PR #9 (arranque `sprint-3.md`), PR #10 (Setup A: Vite + React + TS + Supabase) e diária 03/12 (`docs/sprint-3-dia-03-12`). | Reviu e integrou PR #13 (Elizandra — Diagrama de Classes) e PR #20 (Rodolfo — `schema.sql` e `seed.sql`). |
-| **Rodolfo Guzman** | Criação da etiqueta `produto-minimo`, lançamento e ligação das *issues* no quadro Kanban e PR #20 (`supabase/schema.sql`, `seed.sql` e `.env.example`). | Reviu e integrou PR #9 (Milicrisney — `sprint-3.md`). |
-| **Elizandra Manuel** | PR #8 (Diagrama de Casos de Uso), PR #11 (`src/types/database.ts`) e PR #13 (Diagrama de Classes em `docs/img/`). | *(A registar ao longo da Sprint 3)* |
-| **Briana Vicente** | Desenvolvimento do layout responsivo e componentes acessíveis (`AppLayout`, `FormField`, `FormError`, `index.css` — PR a abrir). | Reviu e integrou PR #10 (Milicrisney — Setup A) e PR #11 (Elizandra — `database.ts`). |
+| **Milicrisney dos Santos** | PR #7 (`.gitignore`), PR #9 (arranque `sprint-3.md`), PR #10 (Setup A), PR #21 (diária 03/12 + remoção `pasbd.txt`), PR #23 (Issue #1 `catal #12` — Autenticação e Perfis) e diária 04/12 (`docs/sprint-3-dia-04-12`). | Reviu e integrou PR #13 (Elizandra), PR #20 (Rodolfo), PR #22 (Briana — Setup C) e PR #26 (Elizandra — CRUD Turmas). |
+| **Rodolfo Guzman** | Etiqueta `produto-minimo` + Issues no quadro Kanban, PR #20 (`schema.sql`, `seed.sql`) e PR #24 (`turmasService.ts`, `alunosService.ts` e verificação RLS). | Reviu e integrou PR #9 (Milicrisney — `sprint-3.md`). |
+| **Elizandra Manuel** | PR #8 (Diagrama de Casos de Uso), PR #11 (`src/types/database.ts`), PR #13 (Diagrama de Classes) e PR #25/#26 (CRUD de Turmas + estilos responsivos). | Reviu e integrou PR #21 (Milicrisney) e PR #24 (Rodolfo — serviços Turmas/Alunos). |
+| **Briana Vicente** | PR #22 (Setup C: `FormField.tsx`, `FormError.tsx`, `index.css` responsivo e `LoginPage.tsx`). | Reviu e integrou PR #10 (Milicrisney), PR #11 (Elizandra) e PR #23 (Milicrisney — Issue #1). |
 
 ---
 
