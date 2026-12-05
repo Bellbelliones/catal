@@ -123,6 +123,21 @@ textarea:focus-visible {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 1rem;
 }
+/* Organização dos cartões do Dashboard */
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-description {
+  flex: 1;
+}
+
+.dashboard-action {
+  margin-top: auto;
+  align-self: flex-start;
+}
 
 .alert {
   padding: 0.85rem 1rem;
