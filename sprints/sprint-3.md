@@ -66,29 +66,79 @@
   - **Impedimentos:** Nenhum *(actualização consolidada pelo Scrum Master com base nas entregas registadas no GitHub)*.
 
 ### Dia 05/12/2026
-*(A registar em 05/12/2026)*
+- **Milicrisney dos Santos:**
+  - **Fiz:** Revi e integrei os PRs #28 e #29 da Elizandra (`AlunosPage.tsx` e estilos responsivos de alunos); liguei o PR #26 à Issue `catal #14` (Gestão de Turmas) e concluí o fecho do cartão no quadro; ajudei a equipa a identificar e resolver dois problemas técnicos de sincronização e ambiente (ver impedimentos); validei `npm run build` (`tsc -b && vite build`) com 0 erros após a integração completa dos Módulos 1 e 2 e consolidei o encerramento da Sprint 3 (revisão, retrospectiva, medidas de fluxo e actualização do «Desafio a vigiar»).
+  - **Vou fazer:** Publicar a etiqueta `git tag sprint-3` após o merge deste PR e iniciar o planeamento da Sprint 4 (Módulos 3, 4 e 5) amanhã (06/12).
+  - **Impedimentos (identificados e resolvidos hoje):**
+    1. *Configuração local do `.env`:* nas máquinas onde ainda não existia `.env` local (ignorado pelo `.gitignore` por segurança), a aplicação entrava em modo offline e não mostrava as operações do Supabase; resolvido copiando `.env.example` para `.env` em cada máquina e reiniciando `npm run dev`.
+    2. *Sincronização de branches locais:* na máquina do Rodolfo (e pontualmente na do Scrum Master), alterações recentes da `main` não apareciam após `git pull` por o repositório local ainda estar numa branch antiga (o Rodolfo resolveu inicialmente via novo `git clone`); o grupo padronizou a regra `git checkout main && git pull` após cada Merge.
+- **Rodolfo Guzman:**
+  - **Fiz:** Refactorei `TurmasPage.tsx` removendo chamadas directas ao Supabase para centralizar toda a lógica em `turmasService.ts` e aperfeiçoei as validações de `alunosService.ts` (PR #30, `Closes #15` — data de nascimento, unicidade do número de processo, validação de turma activa e pesquisa segura); resolvi o problema de sincronização local na minha máquina e apoiei a validação dos serviços com a base de dados.
+  - **Vou fazer:** Iniciar na Sprint 4 os serviços de Ocorrências (`ocorrenciasService.ts` com associação N:N de vários alunos e participantes/testemunhas) e Medidas.
+  - **Impedimentos:** Problema temporário de sincronização local no Git (alterações posteriores dos colegas não apareciam localmente; resolvido com novo `git clone` e alinhamento da regra `git checkout main && git pull`).
+- **Elizandra Manuel:**
+  - **Fiz:** Concluí a interface e estilos responsivos da Issue #3 (`catal #15` — Gestão de Alunos com pesquisa por nome ou número de processo e filtro por turma) através dos PRs #28 e #29; revi e integrei o PR #27 (diária 04/12) e o PR #30 (serviços e conclusão da Issue `#15`), fechando todas as 3 *issues* planeadas da Sprint 3.
+  - **Vou fazer:** Iniciar a Issue #6 (Registo de Medidas aplicadas e estados) na Sprint 4.
+  - **Impedimentos:** Nenhum.
+- **Briana Vicente:**
+  - **Fiz:** Acompanhamento da conclusão dos Módulos 1 e 2 e preparação para os testes em computador e telemóvel e para o desenvolvimento dos formulários de Ocorrências e Testemunhas na Sprint 4.
+  - **Vou fazer:** Iniciar a Issue #4 (Registo de Ocorrências com selecção múltipla de alunos) e a Issue #5 (Testemunhas e intervenientes) na Sprint 4.
+  - **Impedimentos:** Nenhum *(actualização consolidada no fecho da Sprint 3)*.
 
 ---
 
 ## 3. Contribuições e Revisões da Sprint
 | Membro | Contribuição na Sprint 3 (código/testes/docs + PR) | Revisão feita a um colega (PR) |
 |---|---|---|
-| **Milicrisney dos Santos** | PR #7 (`.gitignore`), PR #9 (arranque `sprint-3.md`), PR #10 (Setup A), PR #21 (diária 03/12 + remoção `pasbd.txt`), PR #23 (Issue #1 `catal #12` — Autenticação e Perfis) e diária 04/12 (`docs/sprint-3-dia-04-12`). | Reviu e integrou PR #13 (Elizandra), PR #20 (Rodolfo), PR #22 (Briana — Setup C) e PR #26 (Elizandra — CRUD Turmas). |
-| **Rodolfo Guzman** | Etiqueta `produto-minimo` + Issues no quadro Kanban, PR #20 (`schema.sql`, `seed.sql`) e PR #24 (`turmasService.ts`, `alunosService.ts` e verificação RLS). | Reviu e integrou PR #9 (Milicrisney — `sprint-3.md`). |
-| **Elizandra Manuel** | PR #8 (Diagrama de Casos de Uso), PR #11 (`src/types/database.ts`), PR #13 (Diagrama de Classes) e PR #25/#26 (CRUD de Turmas + estilos responsivos). | Reviu e integrou PR #21 (Milicrisney) e PR #24 (Rodolfo — serviços Turmas/Alunos). |
-| **Briana Vicente** | PR #22 (Setup C: `FormField.tsx`, `FormError.tsx`, `index.css` responsivo e `LoginPage.tsx`). | Reviu e integrou PR #10 (Milicrisney), PR #11 (Elizandra) e PR #23 (Milicrisney — Issue #1). |
+| **Milicrisney dos Santos** | PR #7 (`.gitignore`), PR #9 (arranque `sprint-3.md`), PR #10 (Setup A), PR #21 (diária 03/12 + remoção `pasbd.txt`), PR #23 (Issue `#12` — Autenticação e Perfis), PR #27 (diária 04/12) e encerramento da Sprint 3 (`docs/sprint-3-fecho-05-12`). | Reviu e integrou PR #13 (Elizandra), PR #20 (Rodolfo), PR #22 (Briana — Setup C), PR #26 (Elizandra — Turmas) e PRs #28/#29 (Elizandra — Alunos). |
+| **Rodolfo Guzman** | Etiqueta `produto-minimo` + carregamento das *issues* no quadro Kanban, PR #20 (`schema.sql`, `seed.sql`), PR #24 (`turmasService.ts`, `alunosService.ts` e RLS) e PR #30 (refatoração `TurmasPage` + validações avançadas em `alunosService.ts`, `Closes #15`). | Reviu e integrou PR #9 (Milicrisney — `sprint-3.md`) e validou os serviços/PRs dos Módulos 1 e 2. |
+| **Elizandra Manuel** | PR #8 (Diagrama de Casos de Uso), PR #11 (`src/types/database.ts`), PR #13 (Diagrama de Classes), PRs #25/#26 (Issue `#14` — CRUD de Turmas) e PRs #28/#29 (Issue `#15` — Gestão de Alunos e estilos responsivos). | Reviu e integrou PR #21 (Milicrisney), PR #24 (Rodolfo), PR #27 (Milicrisney) e PR #30 (Rodolfo — conclusão da Issue `#15`). |
+| **Briana Vicente** | PR #22 (Setup C: `FormField.tsx`, `FormError.tsx`, `index.css` responsivo e `LoginPage.tsx` acessível). | Reviu e integrou PR #10 (Milicrisney — Setup A), PR #11 (Elizandra — `database.ts`) e PR #23 (Milicrisney — Issue `#12`). |
 
 ---
 
 ## 4. Revisão da Sprint (Sprint Review)
-*(A preencher em 05/12/2026)*
+- **O que foi demonstrado (Incremento funcional da Sprint 3):**
+  - **Módulo 1 — Autenticação e Acesso por Perfil (`catal #12`, PR #23):** login por palavra-passe (Supabase Auth + modo demonstração offline com dados fictícios), matriz de permissões (`Coordenador`, `Professor`, `Administrador`), `ProtectedRoute` com bloqueio de rotas sem sessão e aviso 403 para perfis sem permissão, e navegação adaptada ao perfil;
+  - **Módulo 2 — Gestão de Turmas (`catal #14`, PRs #24, #25, #26 e #30):** criar, listar, pesquisar, editar, arquivar/reactivar e eliminar turmas (com protecção contra eliminação de turmas que possuem alunos) através de `turmasService.ts`;
+  - **Módulo 2 — Gestão de Alunos (`catal #15`, PRs #24, #28, #29 e #30):** registar, editar e listar alunos associados a turmas activas, validação de data de nascimento e unicidade do número de processo, filtro por turma e pesquisa por nome ou nº de processo através de `alunosService.ts`;
+  - **Compilação e build:** `tsc -b && vite build` concluído com **0 erros**; todas as 3 *issues* da Sprint 3 (`#12`, `#14` e `#15`) em **Concluído**.
+- **Evidência do quadro Kanban no fecho da Sprint 3:**
+
+  ![Quadro Kanban no fecho da Sprint 3](../docs/img/quadro-sprint-3.png)
+
+- **Demonstração ao coordenador de turno:** Preparada demonstração curta (capturas de ecrã / vídeo curto de Login, Turmas e Alunos em funcionamento local) para envio no grupo de WhatsApp / apresentação na aula. Enquanto não há retorno adicional do docente, o Product Owner (**Rodolfo Guzman**) validou o incremento da Sprint 3 em representação do coordenador de turno.
+- **Retorno recebido:** O Product Owner confirmou o cumprimento integral dos critérios de aceitação das 3 *issues* da Sprint 3 (`RF01`, `RF02` e `RF03`) e validou a transição imediata para a Sprint 4 com foco nas *issues* de Ocorrências, Testemunhas, Medidas e Histórico do Aluno (`RF04` a `RF08`), deixando apenas dois pequenos ajustes de polimento visual (destaque de erro por campo em Turmas/Alunos e limpeza de prefixo duplicado em mensagens de erro de Turmas) para a auditoria de qualidade da Sprint 5.
 
 ---
 
 ## 5. Retrospectiva da Sprint
-*(A preencher em 05/12/2026)*
+- **O que correu bem:**
+  - **100% do plano cumprido:** todas as 3 *issues* planeadas da Sprint 3 (`#12`, `#14`, `#15`) foram concluídas, testadas e integradas na `main` com build sem erros;
+  - **Zero commits directos na `main`:** todos os 4 membros contribuíram exclusivamente via branches, Pull Requests e revisões cruzadas (14 PRs integrados na Sprint 3!);
+  - **Boa separação de arquitectura:** as páginas já consomem serviços dedicados (`turmasService.ts` e `alunosService.ts`) com validações consistentes e políticas RLS nas 7 tabelas;
+  - **Guia visual de Kanban e Issues** ajudou a equipa a alinhar o movimento dos cartões no quadro.
+- **O que precisa melhorar:**
+  - **Gestão de branches locais:** ocorreram situações em que membros executaram `git pull` ainda dentro de uma branch antiga (sem voltar primeiro a `main`), causando confusão sobre alterações em falta;
+  - **Configuração local do `.env`:** faltou inicialmente alinhar que cada membro precisa copiar `.env.example` para `.env` localmente (por o `.env` estar no `.gitignore`) e reiniciar `npm run dev`;
+  - **Ligação `Closes #N`:** houve confusão inicial entre o número do título («Issue #2») e o número real da *issue* no GitHub (`catal #14`), exigindo ligação manual do PR `#26` à issue `#14`.
+- **Acções concretas para a Sprint 4:**
+  1. Adoptar como rotina obrigatória após cada Merge os dois comandos `git checkout main` e `git pull` antes de testar ou criar uma nova branch.
+  2. Garantir que todos os 4 computadores têm `.env` configurado e testado antes de iniciar as *issues* da Sprint 4.
+  3. Confirmar sempre o número real `catal #N` no topo do cartão do quadro Kanban antes de escrever `Closes #N` na descrição do PR.
+  4. Manter o ritmo diário na Sprint 4 para fechar os restantes 3 módulos do MVP (Ocorrências, Testemunhas, Medidas e Histórico) até 09/12.
+- **Actualização do «Desafio a vigiar» no `processo.md`:** Secção revista e actualizada em `processo.md` com os resultados positivos do uso do quadro Kanban na Sprint 3 e o cuidado contínuo com a ligação correcta de `Closes #N` e movimentação dos cartões.
 
 ---
 
 ## 6. Medidas de Fluxo (Actividade 13)
-*(A calcular em 05/12/2026)*
+
+| Medida | Valor na Sprint 3 |
+|---|---|
+| Trabalho em curso (WIP máximo atingido) | **2 itens** *(limite definido na coluna «Em curso»: 4)* |
+| Débito (*Throughput* — itens concluídos na sprint) | **3 issues concluídas** (`#12`, `#14` e `#15`) *(100% da Sprint 3; 14 PRs integrados)* |
+| Idade do item mais antigo ainda em curso (*Work Item Age*) | **0** *(nenhuma issue ficou em curso ou em revisão no fim da sprint)* |
+| Tempo de ciclo (*Cycle Time*) das 3 issues concluídas | **Issue `#12`** (Autenticação e perfis): **~0,5 h** (04/12 17h30 → 17h55)<br>**Issue `#14`** (Gestão de turmas): **~2 h** (04/12 ~21h30 → PR #26 às 23h35)<br>**Issue `#15`** (Gestão de alunos e pesquisa): **~18 h** (noite de 04/12 → PR #30 em 05/12 às 18h03) |
+
+**Interpretação:** Em comparação com a Sprint 2 (onde o quadro tinha 0 *issues* mensuráveis), a Sprint 3 demonstra uma evolução clara no domínio prático do Kanban: o grupo concluiu 100% das 3 *issues* planeadas (débito = 3, zero itens em atraso no fim da sprint) mantendo o trabalho em curso máximo em 2 (metade do limite WIP = 4), o que evitou sobrecarga e permitiu revisões rápidas de Pull Requests. A diferença nos tempos de ciclo (`#12` em 0,5 h e `#14` em 2 h contra `#15` em ~18 h) explica-se pelo facto de `#15` ter envolvido coordenação entre dois membros (interface + serviço com validações e refatoração de `TurmasPage`) ao longo de dois dias e um incidente pontual de sincronização de branches. Na Sprint 4, onde teremos 4 *issues* mais interdependentes (Ocorrências, Testemunhas, Medidas e Histórico), vamos manter o limite WIP em 4 (máximo 1 tarefa activa por membro), começar os serviços de Ocorrências logo no Dia 1 (06/12) e usar sempre `git checkout main && git pull` para manter tempos de ciclo curtos e previsíveis.
+

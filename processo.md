@@ -336,6 +336,7 @@ Ahmad, M. O.; Markkula, J.; Oivo, M. (2013). *Kanban in Software Development: A 
 
 #### ACOMPANHAMENTO NAS RETROSPECTIVAS
 - **Retrospectiva da Sprint 2 (01/12/2026):** O desafio confirmou-se na prática — o quadro Kanban foi configurado com regras claras e limite WIP = 4, mas as *issues* da Actividade 10 não foram lançadas a tempo de medir o fluxo nesta sprint. **Acção adoptada para a Sprint 3:** lançar todas as *issues* logo no dia 02/12 antes de iniciar o código e exigir que cada Pull Request feche a respectiva *issue* (`Closes #n`) com movimentação diária no quadro.
+- **Retrospectiva da Sprint 3 (05/12/2026):** Evolução significativa — todas as 3 *issues* da sprint (`#12`, `#14` e `#15`) foram concluídas no quadro respeitando o limite WIP (máximo atingido = 2 de 4) e foi criado um guia visual para a equipa. Identificou-se apenas uma pequena confusão inicial entre o número do título e o número real da *issue* (`catal #14`) para `Closes #n`, bem como necessidade de reforçar `git checkout main && git pull` após cada Merge. **Acção adoptada para a Sprint 4:** confirmar sempre `catal #n` no cartão ao abrir PR e mover os cartões em tempo real ao longo das 4 *issues* da Sprint 4.
 
 ## COMO COMBINAMOS O SCRUM E O KANBAN
 
