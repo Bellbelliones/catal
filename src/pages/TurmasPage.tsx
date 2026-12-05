@@ -3,19 +3,22 @@ import { Archive, ArchiveRestore, Pencil, Plus, Search, Trash2, X } from 'lucide
 import { FormError } from '../components/FormError';
 import { FormField } from '../components/FormField';
 import { supabase } from '../lib/supabase';
+import {
+  listarTurmas,
+  listarProfessores,
+  listarTurmasDosAlunos,
+  criarTurma,
+  atualizarTurma,
+  definirEstadoArquivoTurma,
+  eliminarTurma as eliminarTurmaService,
+} from '../services/turmasService';
+import type {
+  TurmaRow,
+  ProfessorRow,
+} from '../services/turmasService';
 
-interface TurmaRegisto {
-  id: number;
-  nome: string;
-  ano_classe: string;
-  curso: string | null;
-  arquivada: boolean;
-  professor_id: string | null;
-}
-interface Professor {
-  id: string;
-  nome: string;
-}
+type TurmaRegisto = TurmaRow;
+type Professor = ProfessorRow;
 
 interface TurmaForm {
   nome: string;
@@ -62,37 +65,31 @@ export function TurmasPage() {
     setLoading(true);
     setError('');
 
-    const [turmasResult, professoresResult, alunosResult] = await Promise.all([
-      supabase
-        .from('turma')
-        .select('id, nome, ano_classe, curso, arquivada, professor_id')
-        .order('ano_classe')
-        .order('nome'),
-      supabase.from('utilizador').select('id, nome').eq('perfil', 'professor').order('nome'),
-      supabase.from('aluno').select('turma_id'),
-    ]);
+    try {
+      const [turmasResult, professoresResult, alunosResult] = await Promise.all([
+        listarTurmas(),
+        listarProfessores(),
+        listarTurmasDosAlunos(),
+      ]);
 
-    const errors = [
-      turmasResult.error,
-      professoresResult.error,
-      alunosResult.error,
-    ].filter((result) => result !== null);
+      const counts: Record<number, number> = {};
+      for (const aluno of alunosResult) {
+        if (aluno.turma_id === null) continue;
+        counts[aluno.turma_id] = (counts[aluno.turma_id] ?? 0) + 1;
+      }
 
-    if (errors.length > 0) {
-      setError(`Não foi possível carregar os dados das turmas. ${errors[0].message}`);
+      setTurmas(turmasResult);
+      setProfessores(professoresResult);
+      setAlunosPorTurma(counts);
+    } catch (erro) {
+      setError(
+        erro instanceof Error
+          ? erro.message
+          : 'Não foi possível carregar os dados das turmas.',
+      );
+    } finally {
       setLoading(false);
-      return;
     }
-
-    const counts: Record<number, number> = {};
-    for (const aluno of alunosResult.data ?? []) {
-      counts[aluno.turma_id] = (counts[aluno.turma_id] ?? 0) + 1;
-    }
-
-    setTurmas((turmasResult.data ?? []) as TurmaRegisto[]);
-    setProfessores((professoresResult.data ?? []) as Professor[]);
-    setAlunosPorTurma(counts);
-    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -154,65 +151,80 @@ export function TurmasPage() {
       curso: form.curso.trim() || null,
       professor_id: form.professorId || null,
     };
-    const result = editingId === null
-      ? await supabase.from('turma').insert(dados)
-      : await supabase.from('turma').update(dados).eq('id', editingId);
 
-    if (result.error) {
-      setError(mensagemErro(editingId === null ? 'criar a turma' : 'actualizar a turma', result.error.message));
+    try {
+      if (editingId === null) {
+        await criarTurma(dados);
+        setNotice('Turma criada com sucesso.');
+      } else {
+        await atualizarTurma(editingId, dados);
+        setNotice('Turma actualizada com sucesso.');
+      }
+
+      setForm(FORM_VAZIO);
+      setEditingId(null);
+      await loadData();
+    } catch (erro) {
+      const detalhe = erro instanceof Error ? erro.message : String(erro);
+      setError(
+        mensagemErro(
+          editingId === null ? 'criar a turma' : 'actualizar a turma',
+          detalhe,
+        ),
+      );
+    } finally {
       setSaving(false);
-      return;
     }
-
-    setNotice(editingId === null ? 'Turma criada com sucesso.' : 'Turma actualizada com sucesso.');
-    setForm(FORM_VAZIO);
-    setEditingId(null);
-    setSaving(false);
-    await loadData();
   }
 
   async function alterarArquivo(turma: TurmaRegisto) {
     if (!supabase) return;
+
     const arquivada = !turma.arquivada;
     setError('');
     setNotice('');
-    const { error: updateError } = await supabase
-      .from('turma')
-      .update({ arquivada })
-      .eq('id', turma.id);
 
-    if (updateError) {
-      setError(mensagemErro(arquivada ? 'arquivar a turma' : 'reactivar a turma', updateError.message));
-      return;
+    try {
+      await definirEstadoArquivoTurma(turma.id, arquivada);
+      setNotice(arquivada ? 'Turma arquivada.' : 'Turma reactivada.');
+      await loadData();
+    } catch (erro) {
+      const detalhe = erro instanceof Error ? erro.message : String(erro);
+      setError(
+        mensagemErro(
+          arquivada ? 'arquivar a turma' : 'reactivar a turma',
+          detalhe,
+        ),
+      );
     }
-
-    setNotice(arquivada ? 'Turma arquivada.' : 'Turma reactivada.');
-    await loadData();
   }
 
   async function eliminarTurma(turma: TurmaRegisto) {
     if (!supabase) return;
+
     const quantidadeAlunos = alunosPorTurma[turma.id] ?? 0;
     if (quantidadeAlunos > 0) {
       setError('Esta turma tem alunos associados. Transfira-os para outra turma antes de a eliminar.');
       return;
     }
+
     if (!window.confirm(`Tem a certeza de que pretende eliminar a turma "${turma.nome}"? Esta acção não pode ser desfeita.`)) {
       return;
     }
 
     setError('');
     setNotice('');
-    const { error: deleteError } = await supabase.from('turma').delete().eq('id', turma.id);
 
-    if (deleteError) {
-      setError(mensagemErro('eliminar a turma', deleteError.message));
-      return;
+    try {
+      await eliminarTurmaService(turma.id);
+      setNotice('Turma eliminada com sucesso.');
+
+      if (editingId === turma.id) cancelarEdicao();
+      await loadData();
+    } catch (erro) {
+      const detalhe = erro instanceof Error ? erro.message : String(erro);
+      setError(mensagemErro('eliminar a turma', detalhe));
     }
-
-    setNotice('Turma eliminada com sucesso.');
-    if (editingId === turma.id) cancelarEdicao();
-    await loadData();
   }
 
   return (
@@ -416,4 +428,3 @@ export function TurmasPage() {
     </section>
   );
 }
-

@@ -1,8 +1,7 @@
 import { supabase } from '../lib/supabase';
 
 /**
- * Representa uma turma conforme a tabela public.turma
- * definida no schema.sql.
+ * Representa uma turma conforme a tabela public.turma.
  */
 export interface TurmaRow {
   id: number;
@@ -14,19 +13,34 @@ export interface TurmaRow {
 }
 
 /**
+ * Representa um professor apresentado na lista de responsáveis.
+ */
+export interface ProfessorRow {
+  id: string;
+  nome: string;
+}
+
+/**
+ * Representa a ligação de um aluno a uma turma.
+ * O turma_id pode ser null se o aluno ainda não estiver
+ * associado a uma turma.
+ */
+export interface AlunoTurmaRow {
+  turma_id: number | null;
+}
+
+/**
  * Dados necessários para criar uma turma.
- *
- * O id é gerado automaticamente pela base de dados.
  */
 export interface NovaTurma {
   nome: string;
   ano_classe: string;
-  curso?: string | null;
-  professor_id?: string | null;
+  curso: string | null;
+  professor_id: string | null;
 }
 
 /**
- * Dados que podem ser alterados numa turma existente.
+ * Dados que podem ser alterados numa turma.
  */
 export type AtualizacaoTurma = Partial<NovaTurma> & {
   arquivada?: boolean;
@@ -34,14 +48,12 @@ export type AtualizacaoTurma = Partial<NovaTurma> & {
 
 /**
  * Obtém o cliente Supabase.
- *
- * Se o Supabase não estiver configurado,
- * interrompe a operação com uma mensagem clara.
+ * Interrompe a operação se o Supabase não estiver configurado.
  */
 function obterSupabase() {
   if (!supabase) {
     throw new Error(
-      'Supabase não está configurado. Verifica o ficheiro .env.'
+      'Supabase não está configurado. Verifica o ficheiro .env.',
     );
   }
 
@@ -49,57 +61,90 @@ function obterSupabase() {
 }
 
 /**
- * Lista as turmas.
- *
- * Por padrão, devolve apenas as turmas não arquivadas.
- * Se incluirArquivadas for true, devolve todas.
+ * Lança um erro com o código e a mensagem recebidos do Supabase.
+ * Manter o código permite à página identificar erros específicos,
+ * como a restrição de chave estrangeira 23503.
  */
-export async function listarTurmas(
-  incluirArquivadas = false
-): Promise<TurmaRow[]> {
+function lancarErro(
+  acao: string,
+  erro: { code?: string | null; message: string },
+): never {
+  const codigo = erro.code ? `${erro.code}: ` : '';
+
+  throw new Error(`${acao}. ${codigo}${erro.message}`);
+}
+
+/**
+ * Lista as turmas, ordenadas por ano/classe e nome.
+ */
+export async function listarTurmas(): Promise<TurmaRow[]> {
   const client = obterSupabase();
 
-  let query = client
+  const { data, error } = await client
     .from('turma')
-    .select('*')
-    .order('nome', { ascending: true });
-
-  if (!incluirArquivadas) {
-    query = query.eq('arquivada', false);
-  }
-
-  const { data, error } = await query;
+    .select('id, nome, ano_classe, curso, arquivada, professor_id')
+    .order('ano_classe')
+    .order('nome');
 
   if (error) {
-    throw new Error(
-      `Erro ao listar turmas: ${error.message}`
-    );
+    lancarErro('Não foi possível carregar as turmas', error);
   }
 
   return (data ?? []) as TurmaRow[];
 }
 
 /**
- * Cria uma turma.
+ * Lista os utilizadores cujo perfil é professor,
+ * ordenados pelo nome.
  */
-export async function criarTurma(
-  dados: NovaTurma
-): Promise<TurmaRow> {
+export async function listarProfessores(): Promise<ProfessorRow[]> {
   const client = obterSupabase();
 
   const { data, error } = await client
-    .from('turma')
-    .insert(dados)
-    .select()
-    .single();
+    .from('utilizador')
+    .select('id, nome')
+    .eq('perfil', 'professor')
+    .order('nome');
 
   if (error) {
-    throw new Error(
-      `Erro ao criar turma: ${error.message}`
-    );
+    lancarErro('Não foi possível carregar os professores', error);
   }
 
-  return data as TurmaRow;
+  return (data ?? []) as ProfessorRow[];
+}
+
+/**
+ * Lista a turma associada a cada aluno.
+ * A página usa estes dados para calcular quantos alunos
+ * existem em cada turma.
+ */
+export async function listarTurmasDosAlunos(): Promise<AlunoTurmaRow[]> {
+  const client = obterSupabase();
+
+  const { data, error } = await client
+    .from('aluno')
+    .select('turma_id');
+
+  if (error) {
+    lancarErro('Não foi possível carregar os alunos das turmas', error);
+  }
+
+  return (data ?? []) as AlunoTurmaRow[];
+}
+
+/**
+ * Cria uma turma.
+ */
+export async function criarTurma(dados: NovaTurma): Promise<void> {
+  const client = obterSupabase();
+
+  const { error } = await client
+    .from('turma')
+    .insert(dados);
+
+  if (error) {
+    lancarErro('Não foi possível criar a turma', error);
+  }
 }
 
 /**
@@ -107,33 +152,60 @@ export async function criarTurma(
  */
 export async function atualizarTurma(
   id: number,
-  dados: AtualizacaoTurma
-): Promise<TurmaRow> {
+  dados: AtualizacaoTurma,
+): Promise<void> {
   const client = obterSupabase();
 
-  const { data, error } = await client
+  const { error } = await client
     .from('turma')
     .update(dados)
-    .eq('id', id)
-    .select()
-    .single();
+    .eq('id', id);
 
   if (error) {
-    throw new Error(
-      `Erro ao atualizar turma: ${error.message}`
-    );
+    lancarErro('Não foi possível atualizar a turma', error);
   }
-
-  return data as TurmaRow;
 }
 
 /**
- * Arquiva uma turma sem a eliminar da base de dados.
+ * Altera o estado de arquivo de uma turma.
+ * archived = true  -> arquivar
+ * archived = false -> reactivar
  */
-export async function arquivarTurma(
-  id: number
-): Promise<TurmaRow> {
-  return atualizarTurma(id, {
-    arquivada: true,
-  });
+export async function definirEstadoArquivoTurma(
+  id: number,
+  arquivada: boolean,
+): Promise<void> {
+  const client = obterSupabase();
+
+  const { error } = await client
+    .from('turma')
+    .update({ arquivada })
+    .eq('id', id);
+
+  if (error) {
+    lancarErro(
+      arquivada
+        ? 'Não foi possível arquivar a turma'
+        : 'Não foi possível reactivar a turma',
+      error,
+    );
+  }
+}
+
+/**
+ * Elimina uma turma.
+ * A página deve confirmar antes de chamar esta função
+ * e impedir a eliminação quando ainda existirem alunos associados.
+ */
+export async function eliminarTurma(id: number): Promise<void> {
+  const client = obterSupabase();
+
+  const { error } = await client
+    .from('turma')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    lancarErro('Não foi possível eliminar a turma', error);
+  }
 }
