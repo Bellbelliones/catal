@@ -221,12 +221,36 @@ using (
           and t.professor_id = public.utilizador_actual_id()
     )
 );
+-- Inserir associações entre alunos e ocorrências.
+create policy "Ligacao: utilizador autorizado insere"
+on public.aluno_ocorrencia for insert
+to authenticated
+with check (
+    public.perfil_actual() in ('coordenador', 'administrador')
+    or (
+        public.perfil_actual() = 'professor'
+        and exists (
+            select 1
+            from public.aluno a
+            join public.turma t on t.id = a.turma_id
+            where a.id = aluno_ocorrencia.aluno_id
+              and t.professor_id = public.utilizador_actual_id()
+        )
+    )
+);
 
-create policy "Ligacao: coordenador gere"
-on public.aluno_ocorrencia for all
+-- Actualizar associações: apenas coordenador e administrador.
+create policy "Ligacao: coordenador actualiza"
+on public.aluno_ocorrencia for update
 to authenticated
 using (public.perfil_actual() in ('coordenador', 'administrador'))
 with check (public.perfil_actual() in ('coordenador', 'administrador'));
+
+-- Eliminar associações: apenas coordenador e administrador.
+create policy "Ligacao: coordenador elimina"
+on public.aluno_ocorrencia for delete
+to authenticated
+using (public.perfil_actual() in ('coordenador', 'administrador'));
 
 -- PARTICIPANTE
 create policy "Participante: consultar conforme acesso a ocorrencia"
