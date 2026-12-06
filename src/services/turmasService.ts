@@ -75,6 +75,21 @@ function lancarErro(
 }
 
 /**
+ * Trata erros específicos ao criar ou atualizar uma turma.
+ * O código 23505 indica uma violação de unicidade.
+ */
+function lancarErroTurma(
+  acao: string,
+  erro: { code?: string | null; message: string },
+): never {
+  if (erro.code === '23505') {
+    throw new Error('Já existe uma turma com esse código.');
+  }
+
+  lancarErro(acao, erro);
+}
+
+/**
  * Lista as turmas, ordenadas por ano/classe e nome.
  */
 export async function listarTurmas(): Promise<TurmaRow[]> {
@@ -143,7 +158,7 @@ export async function criarTurma(dados: NovaTurma): Promise<void> {
     .insert(dados);
 
   if (error) {
-    lancarErro('Não foi possível criar a turma', error);
+    lancarErroTurma('Não foi possível criar a turma', error);
   }
 }
 
@@ -162,14 +177,14 @@ export async function atualizarTurma(
     .eq('id', id);
 
   if (error) {
-    lancarErro('Não foi possível atualizar a turma', error);
+    lancarErroTurma('Não foi possível atualizar a turma', error);
   }
 }
 
 /**
  * Altera o estado de arquivo de uma turma.
- * archived = true  -> arquivar
- * archived = false -> reactivar
+ * arquivada = true  -> arquivar
+ * arquivada = false -> reactivar
  */
 export async function definirEstadoArquivoTurma(
   id: number,
