@@ -31,7 +31,22 @@
   - **Impedimentos:** Nenhum.
 
 ### Dia 07/12/2026
-*(A registar em 07/12/2026)*
+- **Milicrisney dos Santos:**
+  - **Fiz:** Concluí e integrei a **Issue #7** (`RF08` — Consulta do Histórico Individual do Aluno) através do **PR #38** (`HistoricoAlunoPage.tsx` ligada ao `historicoService.ts`, pesquisa por nome/n.º de processo, filtro por turma, ficha do aluno, resumo quantitativo, cronologia de ocorrências/participantes/medidas, layout responsivo, acessibilidade WCAG 2.2 e modo de impressão, validado com `npm run build`); revi e integrei os **PR #37** (Rodolfo — `ocorrenciasService.ts` e ajustes em turmas) e **PR #40** (Briana — `OcorrenciasPage.tsx` integrada com Supabase); em trabalho de grupo motivado pelo laboratório disponibilizado pelo docente, actualizei no repositório a documentação de requisitos (`RF`, `RNF` por família), regras de negócio (`RN01`–`RN07`), especificação de casos de uso e o novo diagrama UML em `README.md` e `docs/img/diagrama-caso-de-uso.jpg` (submetido em Pull Request na *branch* `docs/actualiza-requisitos-casos-de-uso`); registei a reunião diária de 07/12 em `sprints/sprint-4.md`.
+  - **Vou fazer:** Com a minha entrega de código da Sprint 4 concluída, dedicar os próximos dias ao estudo do projecto e preparação para a defesa, acompanhando as revisões pendentes, a diária de 08/12 e o fecho da Sprint 4 em 09/12.
+  - **Impedimentos:** Nenhum.
+- **Rodolfo Guzman:**
+  - **Fiz:** Revi e integrei o **PR #36** (`sprints/sprint-4.md`); com a integração do **PR #37** (`ocorrenciasService.ts` e actualização de turmas), concluí a minha entrega de serviços da Sprint 4; participei no trabalho de grupo de melhoria dos requisitos, regras de negócio e diagrama de casos de uso no `README.md` a partir do laboratório enviado pelo docente.
+  - **Vou fazer:** Dedicar os próximos dias ao estudo do projecto e preparação para a defesa, acompanhando eventuais revisões pendentes até ao fecho da Sprint 4.
+  - **Impedimentos:** Nenhum.
+- **Briana Vicente:**
+  - **Fiz:** Concluí a **Issue #4** (Registo de Ocorrências) e integrei as alterações no **PR #40**: desenvolvi o formulário em `OcorrenciasPage.tsx` com data, hora, local, tipo, descrição e selecção de um ou vários alunos envolvidos; integrei `listarAlunos()` para carregar alunos da base de dados e `criarOcorrencia()` para gravar ocorrências no Supabase; adicionei validações de campos e mensagens de sucesso/erro; resolvi o conflito de *merge* em `src/index.css` e validei a compilação com `npm run build`; participei também na revisão em grupo da documentação de requisitos e diagrama de casos de uso com base no laboratório do docente.
+  - **Vou fazer:** Avançar na implementação e entrega da **Issue #5** (Registo de testemunhas e intervenientes — `RF06`), ligando-a ao `ocorrenciasService.ts`.
+  - **Impedimentos:** Nenhum.
+- **Elizandra Manuel:**
+  - **Fiz:** Revi e integrei o **PR #38** (Milicrisney — `HistoricoAlunoPage.tsx`, Issue #7); estando a **Issue #6** (Medidas Aplicadas) já concluída e integrada no **PR #35**, participei hoje no trabalho de grupo de melhoria da documentação de requisitos, regras de negócio e diagrama de casos de uso no `README.md` com base no laboratório enviado pelo docente.
+  - **Vou fazer:** Dedicar os próximos dias ao estudo do projecto e revisão do código da equipa, apoiando testes ou revisões finais antes do fecho da Sprint 4.
+  - **Impedimentos:** Nenhum.
 
 ### Dia 08/12/2026
 *(A registar em 08/12/2026)*
@@ -44,10 +59,10 @@
 ## 3. Contribuições e Revisões da Sprint
 | Membro | Contribuição na Sprint 4 (código/testes/docs + PR) | Revisão feita a um colega (PR) |
 |---|---|---|
-| **Milicrisney dos Santos** | PR #33 (`src/services/historicoService.ts`) e arranque/actualização de `sprints/sprint-4.md` (`docs/sprint-4-pr-34-35-06-12`). | Reviu e integrou PR #35 (Elizandra — `MedidasPage.tsx` e `medidasService.ts`). |
-| **Rodolfo Guzman** | Ajuste RLS no Supabase (`aluno_ocorrencia`), desenvolvimento de `ocorrenciasService.ts` e função SQL `registar_ocorrencia_completa` (PR em curso). | Reviu e integrou PR #34 (Briana — Ocorrências). |
-| **Briana Vicente** | PR #34 (interface responsiva, validações e estrutura do formulário de Ocorrências — Issue #4). | Reviu e integrou PR #33 (Milicrisney — `historicoService.ts`). |
-| **Elizandra Manuel** | PR #35 (`MedidasPage.tsx` e `medidasService.ts` — Issue #6). | *(A registar ao longo da Sprint 4)* |
+| **Milicrisney dos Santos** | PR #33 (`historicoService.ts`), PR #36 (`sprint-4.md`), PR #38 (`HistoricoAlunoPage.tsx` — Issue #7), PR `docs/actualiza-requisitos-casos-de-uso` (melhoria em grupo de requisitos/casos de uso no `README.md`) e registo da diária de 07/12. | Reviu e integrou PR #35 (Elizandra), PR #37 (Rodolfo) e PR #40 (Briana). |
+| **Rodolfo Guzman** | Ajuste RLS no Supabase (`aluno_ocorrencia`), PR #37 (`ocorrenciasService.ts` e ajustes em turmas) e melhoria em grupo dos requisitos e diagrama de casos de uso. | Reviu e integrou PR #34 (Briana) e PR #36 (Milicrisney). |
+| **Briana Vicente** | PR #34 e PR #40 (`OcorrenciasPage.tsx` integrada com Supabase, validações e resolução de conflito em `src/index.css` — Issue #4) e melhoria em grupo dos requisitos e casos de uso. | Reviu e integrou PR #33 (Milicrisney). |
+| **Elizandra Manuel** | PR #35 (`MedidasPage.tsx` e `medidasService.ts` — Issue #6) e melhoria em grupo dos requisitos e casos de uso. | Reviu e integrou PR #38 (Milicrisney — Issue #7). |
 
 ---
 
