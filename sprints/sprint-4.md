@@ -14,7 +14,7 @@
 
 ### Dia 06/12/2026
 - **Milicrisney dos Santos:**
-  - **Fiz:** Implementei e integrei o serviço `src/services/historicoService.ts` (PR #33 — consulta completa do histórico individual do aluno, agregando aluno, turma, ocorrências ordenadas da mais recente para a mais antiga, outros alunos envolvidos, testemunhas/intervenientes, medidas aplicadas e resumo quantitativo por estado, respeitando as políticas RLS); apoiei a equipa na análise e definição da correcção da política RLS de `aluno_ocorrencia` e `ocorrencia` para o perfil Professor; registei o planeamento e a diária de 06/12 em `sprints/sprint-4.md`.
+  - **Fiz:** Implementei e integrei o serviço `src/services/historicoService.ts` (PR #33 — consulta completa do histórico individual do aluno, agregando aluno, turma, ocorrências ordenadas da mais recente para a mais antiga, outros alunos envolvidos, testemunhas/intervenientes, medidas aplicadas e resumo quantitativo por estado, respeitando as políticas RLS); apoiei a equipa na análise e definição da correcção da política RLS de `aluno_ocorrencia` e `ocorrencia` para o perfil Professor; revi e integrei o PR #35 (Elizandra — `MedidasPage.tsx` e `medidasService.ts`); registei o planeamento e a diária de 06/12 em `sprints/sprint-4.md`.
   - **Vou fazer:** Implementar a interface da página `HistoricoAlunoPage.tsx` (Issue #7) ligada ao `historicoService.ts`, rever os Pull Requests abertos na Sprint 4 e acompanhar a movimentação das *issues* no quadro Kanban.
   - **Impedimentos:** Nenhum.
 - **Rodolfo Guzman:**
@@ -44,10 +44,10 @@
 ## 3. Contribuições e Revisões da Sprint
 | Membro | Contribuição na Sprint 4 (código/testes/docs + PR) | Revisão feita a um colega (PR) |
 |---|---|---|
-| **Milicrisney dos Santos** | PR #33 (`src/services/historicoService.ts`) e arranque de `sprints/sprint-4.md` (`docs/sprint-4-dia-06-12`). | *(A registar ao longo da Sprint 4)* |
-| **Rodolfo Guzman** | Ajuste RLS no Supabase (`aluno_ocorrencia`), desenvolvimento de `ocorrenciasService.ts` e função SQL `registar_ocorrencia_completa` (PR em curso). | *(A registar ao longo da Sprint 4)* |
-| **Briana Vicente** | Desenvolvimento da interface responsiva e validações do formulário de Ocorrências (Issue #4 — em integração com `ocorrenciasService.ts`). | Reviu e integrou PR #33 (Milicrisney — `historicoService.ts`). |
-| **Elizandra Manuel** | Desenvolvimento de `MedidasPage.tsx` (Issue #6 — PR submetido). | *(A registar ao longo da Sprint 4)* |
+| **Milicrisney dos Santos** | PR #33 (`src/services/historicoService.ts`) e arranque/actualização de `sprints/sprint-4.md` (`docs/sprint-4-pr-34-35-06-12`). | Reviu e integrou PR #35 (Elizandra — `MedidasPage.tsx` e `medidasService.ts`). |
+| **Rodolfo Guzman** | Ajuste RLS no Supabase (`aluno_ocorrencia`), desenvolvimento de `ocorrenciasService.ts` e função SQL `registar_ocorrencia_completa` (PR em curso). | Reviu e integrou PR #34 (Briana — Ocorrências). |
+| **Briana Vicente** | PR #34 (interface responsiva, validações e estrutura do formulário de Ocorrências — Issue #4). | Reviu e integrou PR #33 (Milicrisney — `historicoService.ts`). |
+| **Elizandra Manuel** | PR #35 (`MedidasPage.tsx` e `medidasService.ts` — Issue #6). | *(A registar ao longo da Sprint 4)* |
 
 ---
 
