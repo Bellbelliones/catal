@@ -22,16 +22,17 @@
 7. [Actores e perfis](#7-actores-e-perfis)
 8. [Requisitos funcionais](#8-requisitos-funcionais)
 9. [Requisitos não funcionais](#9-requisitos-não-funcionais)
-10. [Diagrama de casos de uso](#10-diagrama-de-casos-de-uso)
-11. [Fluxo principal](#11-fluxo-principal)
-12. [Modelo conceptual de dados](#12-modelo-conceptual-de-dados)
-13. [Histórias de utilizador e issues](#13-histórias-de-utilizador-e-issues)
-14. [Decisões de âmbito](#14-decisões-de-âmbito)
-15. [Roadmap](#15-roadmap)
-16. [Como executar localmente](#16-como-executar-localmente)
-17. [Links do projecto](#17-links-do-projecto)
-18. [Estado do projecto e privacidade](#18-estado-do-projecto-e-privacidade)
-19. [Contribuidores](#19-contribuidores)
+10. [Regras de negócio](#10-regras-de-negócio)
+11. [Casos de uso e diagrama](#11-casos-de-uso-e-diagrama)
+12. [Fluxo principal](#12-fluxo-principal)
+13. [Modelo conceptual de dados](#13-modelo-conceptual-de-dados)
+14. [Histórias de utilizador e issues](#14-histórias-de-utilizador-e-issues)
+15. [Decisões de âmbito](#15-decisões-de-âmbito)
+16. [Roadmap](#16-roadmap)
+17. [Como executar localmente](#17-como-executar-localmente)
+18. [Links do projecto](#18-links-do-projecto)
+19. [Estado do projecto e privacidade](#19-estado-do-projecto-e-privacidade)
+20. [Contribuidores](#20-contribuidores)
 
 ---
 
@@ -46,7 +47,7 @@ O projecto tem como objectivo desenvolver uma aplicação que facilite a gestão
 - gerir medidas disciplinares;
 - consultar o histórico individual de cada aluno, no computador ou no telemóvel.
 
-O âmbito inicial é o **produto mínimo (MVP)**: 5 módulos, 8 requisitos funcionais e 7 issues. O restante fica planeado para fases posteriores (ver [Roadmap](#15-roadmap)).
+O âmbito inicial é o **produto mínimo (MVP)**: 5 módulos, 8 requisitos funcionais e 7 issues. O restante fica planeado para fases posteriores (ver [Roadmap](#16-roadmap)).
 
 ---
 
@@ -74,7 +75,7 @@ O produto mínimo obrigatório está dividido em **cinco módulos**:
 | **4** | Registo de medidas aplicadas | Associar medidas e decisões disciplinares aos alunos e acompanhar o seu estado. | RF07 | 6 |
 | **5** | Consulta do histórico do aluno | Consultar todas as ocorrências e medidas associadas individualmente a cada aluno. | RF08 | 7 |
 
-> **Nota de âmbito:** no MVP a **Turma** é a unidade base; a gestão completa de turnos, cursos e classes fica para mais tarde, e o acompanhamento detalhado do cumprimento das medidas é o RF09 (pós-MVP). No MVP cada medida tem apenas o campo de estado. Ver [Decisões de âmbito](#14-decisões-de-âmbito).
+> **Nota de âmbito:** no MVP a **Turma** é a unidade base; a gestão completa de turnos, cursos e classes fica para mais tarde, e o acompanhamento detalhado do cumprimento das medidas é o RF09 (pós-MVP). No MVP cada medida tem apenas o campo de estado. Ver [Decisões de âmbito](#15-decisões-de-âmbito).
 
 ```mermaid
 flowchart LR
@@ -95,7 +96,7 @@ flowchart LR
 | **Briana** | Developer |
 | **Elizandra** | Developer |
 
-Perfis no GitHub na secção [Contribuidores](#19-contribuidores).
+Perfis no GitHub na secção [Contribuidores](#20-contribuidores).
 
 ---
 
@@ -152,148 +153,174 @@ flowchart LR
 
 ### 7.1 Actores
 
-| Actor | Descrição |
-|---|---|
-| **Coordenador de Turno** | Utilizador principal. Regista ocorrências, aplica medidas e consulta o histórico dos alunos. |
-| **Professor** | Pode registar ocorrências ou aparecer como testemunha. Acesso mais limitado. |
-| **Funcionário** | Aparece principalmente como testemunha de ocorrências (sem perfil no sistema). |
-| **Encarregado de Educação** | É contactado pelo coordenador. Numa fase posterior poderá consultar o histórico do educando. |
-| **Direcção Escolar** | Pede resumos e indicadores, sobretudo no fim do trimestre. |
-| **Administrador** | Gere os utilizadores e as permissões do sistema. |
+Um actor representa um **papel externo** que interage directamente com o sistema. Todos os actores identificados para a Caderneta Digital são humanos.
+
+| Actor | Tipo | O que quer fazer com o sistema | Fase |
+|---|---|---|---|
+| **Coordenador de Turno** | Humano | Gerir turmas e alunos; registar ocorrências e testemunhas/intervenientes; registar medidas aplicadas; consultar o histórico individual dos alunos (e, no pós-MVP, acompanhar cumprimento de medidas e contactos com encarregados). | MVP |
+| **Professor** | Humano | Registar ocorrências escolares e consultar o histórico dos alunos pertencentes às suas turmas. | MVP |
+| **Administrador** | Humano | Gerir utilizadores, perfis e permissões do sistema (além de dispor de acesso completo de gestão no MVP). | MVP / Pós-MVP |
+| **Direcção Escolar** | Humano | Consultar relatórios e indicadores de ocorrências por turma. | Pós-MVP |
+| **Encarregado de Educação** | Humano | Consultar o histórico disciplinar do seu educando. | Futuro |
+
+> **Nota (quem não é actor):** o **Aluno** e o **Funcionário** (quando assiste a uma ocorrência como testemunha) fazem parte do contexto escolar, mas **não interagem directamente com o sistema** — os seus dados são registados pelo Coordenador de Turno ou pelo Professor. Por isso, não aparecem como actores no diagrama de casos de uso.
 
 ### 7.2 Perfis no sistema
 
 | Perfil | Permissões principais | Fase |
 |---|---|---|
-| **Coordenador** | Acesso completo: turmas, alunos, ocorrências, medidas e histórico. | MVP |
-| **Professor** | Regista ocorrências e é associado como testemunha. Consulta limitada aos alunos das suas turmas. | MVP |
-| **Administrador** | Gestão de utilizadores, perfis e autenticação. | MVP (autenticação) / pós-MVP (gestão) |
-| **Direcção** | Consulta de relatórios e indicadores. | Pós-MVP |
+| **Coordenador** | Acesso completo: turmas, alunos, ocorrências, testemunhas/intervenientes, medidas e histórico. | MVP |
+| **Professor** | Regista ocorrências e consulta o histórico apenas dos alunos das suas turmas. | MVP |
+| **Administrador** | Acesso completo à gestão escolar e gestão de utilizadores, perfis e permissões. | MVP (autenticação e gestão) / Pós-MVP (gestão de contas) |
+| **Direcção** | Consulta de relatórios e indicadores de ocorrências por turma. | Pós-MVP |
 
 ---
 
 ## 8. Requisitos funcionais
 
+Cada requisito funcional descreve uma acção realizada com o sistema na forma *«O sistema deve permitir que `<actor>` `<faça o quê>`.»*, indicando a parte dos pedidos ou cenários de utilização de onde derivou.
+
 ### 8.1 Produto mínimo (obrigatório)
 
-| ID | Requisito |
-|---|---|
-| **RF01** | Autenticação por palavra-passe com acesso controlado por perfil. |
-| **RF02** | Gestão de turmas (criar, editar, listar e associar a cursos/classes quando necessário). |
-| **RF03** | Gestão de alunos (registar, editar, listar e associar a turmas). |
-| **RF04** | Registo de ocorrências escolares, com possibilidade de associar vários alunos à mesma ocorrência. |
-| **RF05** | Descrição detalhada da ocorrência (data, local, relato dos acontecimentos e tipo). |
-| **RF06** | Registo de testemunhas e intervenientes (professores ou funcionários). |
-| **RF07** | Registo das medidas e decisões aplicadas aos alunos envolvidos. |
-| **RF08** | Consulta do histórico individual do aluno (ocorrências e medidas associadas). |
+| ID | Requisito funcional | De onde veio |
+|---|---|---|
+| **RF01** | O sistema deve permitir que o coordenador de turno, o professor e o administrador se autentiquem com e-mail e palavra-passe, restringindo o acesso às funcionalidades consoante o perfil. | «autenticação por palavra-passe, com acesso por perfil» |
+| **RF02** | O sistema deve permitir que o coordenador de turno (e o administrador) crie, edite, liste e arquive turmas, com nome, ano/classe, curso e professor responsável. | «Gerir turnos, cursos, classes e turmas» / «gestão de turmas e alunos» |
+| **RF03** | O sistema deve permitir que o coordenador de turno (e o administrador) registe, edite, liste, pesquise e associe alunos a uma turma activa, com nome, número de processo e data de nascimento. | «Registar e consultar alunos» |
+| **RF04** | O sistema deve permitir que o coordenador de turno e o professor registem ocorrências escolares, associando um ou mais alunos à mesma ocorrência. | «Registar ocorrências escolares» / «Associar vários alunos a uma ocorrência» |
+| **RF05** | O sistema deve permitir que o coordenador de turno e o professor registem a descrição detalhada de cada ocorrência, incluindo data, hora, local, tipo e relato dos acontecimentos. | «Descrever detalhadamente os acontecimentos» |
+| **RF06** | O sistema deve permitir que o coordenador de turno (e o administrador) registe testemunhas e intervenientes (professores ou funcionários) associados a uma ocorrência, indicando o respectivo papel. | «Registar testemunhas e intervenientes» |
+| **RF07** | O sistema deve permitir que o coordenador de turno (e o administrador) registe medidas e decisões disciplinares aplicadas aos alunos envolvidos numa ocorrência, indicando descrição, data e estado. | «Registar medidas e decisões» |
+| **RF08** | O sistema deve permitir que o coordenador de turno e o professor consultem o histórico individual de cada aluno, apresentando todas as ocorrências e medidas associadas ordenadas da mais recente para a mais antiga. | «Consultar o histórico individual dos alunos» |
 
 ### 8.2 Requisitos adicionais (pós-MVP)
 
-| ID | Requisito |
-|---|---|
-| **RF09** | Acompanhamento do cumprimento das medidas aplicadas. |
-| **RF10** | Registo de contactos realizados com os encarregados de educação. |
-| **RF11** | Associação de encarregados de educação aos alunos. |
-| **RF12** | Geração de relatórios simples de ocorrências por turma. |
-| **RF13** | Gestão de utilizadores e permissões (perfil Administrador). |
+| ID | Requisito funcional | De onde veio |
+|---|---|---|
+| **RF09** | O sistema deve permitir que o coordenador de turno acompanhe e actualize o cumprimento detalhado das medidas disciplinares aplicadas. | «Acompanhar o cumprimento das medidas» |
+| **RF10** | O sistema deve permitir que o coordenador de turno registe contactos realizados com os encarregados de educação. | «Registar contactos com encarregados» |
+| **RF11** | O sistema deve permitir que o coordenador de turno registe e associe encarregados de educação aos respectivos alunos. | «Registar e associar encarregados de educação» |
+| **RF12** | O sistema deve permitir que a direcção escolar (e o coordenador de turno) gere e consulte relatórios simples de ocorrências por turma. | «Gerar relatórios e indicadores» / Cenário 3 |
+| **RF13** | O sistema deve permitir que o administrador gira contas de utilizadores, perfis e permissões de acesso no sistema. | «Gerir utilizadores e permissões» |
 
 ---
 
 ## 9. Requisitos não funcionais
 
-| Categoria | Requisito |
-|---|---|
-| **Usabilidade** | Interface simples, utilizável sem formação formal. |
-| | Formulários com validação clara e mensagens de erro compreensíveis. |
-| | Fluxo principal (registar ocorrência → associar alunos → registar medida) com poucos passos. |
-| **Acessibilidade** | Cumprir, pelo menos, o nível **A das WCAG 2.2** (contraste, labels e navegação por teclado). |
-| | Funcionar bem no computador e no telemóvel (responsiva). |
-| **Segurança** | Palavras-passe guardadas com **hash**. |
-| | Acesso às funcionalidades controlado por perfil. |
-| | Dados dos alunos são sensíveis e só visíveis a perfis autorizados. |
-| | Protecção contra ataques comuns (validação de inputs, CSRF, etc.). |
-| **Outros** | Usar **dados fictícios** em desenvolvimento e demonstração. |
-| | A aplicação executa localmente a partir do código do repositório. |
+Os requisitos não funcionais definem qualidades e restrições mensuráveis do sistema, classificados nas três famílias: **De produto**, **Organizacional** e **Externo**.
 
----
-
-## 10. Diagrama de casos de uso
-
-**Legenda:** nós arredondados a azul são casos de uso do **MVP**; a cinzento tracejado são **pós-MVP**. As setas tracejadas representam relações `«include»` / `«extend»`. Todos os casos de uso exigem **Autenticar-se (RF01)** como pré-condição.
-
-```mermaid
-flowchart LR
-    COORD(["Coordenador"])
-    PROF(["Professor"])
-    ADMIN(["Administrador"])
-    DIR(["Direcção"])
-    ENC(["Encarregado de Educação<br/>(fase posterior)"])
-
-    subgraph SIS["Sistema Caderneta"]
-        direction LR
-
-        subgraph MVP["Produto mínimo"]
-            direction TB
-            UC01(["Autenticar-se<br/>RF01"])
-            UC02(["Terminar sessão<br/>RF01"])
-            UC03(["Gerir turmas<br/>RF02"])
-            UC04(["Gerir alunos<br/>RF03"])
-            UC05(["Registar ocorrência<br/>RF04, RF05"])
-            UC06(["Registar medida aplicada<br/>RF07"])
-            UC07(["Consultar histórico do aluno<br/>RF08"])
-
-            UC08(["Associar aluno à turma"])
-            UC09(["Associar alunos à ocorrência"])
-            UC10(["Registar testemunha ou interveniente<br/>RF06"])
-            UC11(["Definir estado da medida"])
-            UC12(["Pesquisar aluno<br/>nome ou nº de processo"])
-        end
-
-        subgraph POS["Pós-MVP"]
-            direction TB
-            UC13(["Acompanhar cumprimento<br/>RF09"])
-            UC14(["Registar contacto com encarregado<br/>RF10"])
-            UC15(["Associar encarregado ao aluno<br/>RF11"])
-            UC16(["Relatório de ocorrências por turma<br/>RF12"])
-            UC17(["Gerir utilizadores e permissões<br/>RF13"])
-            UC18(["Consultar histórico do educando"])
-        end
-    end
-
-    COORD --- UC01 & UC02 & UC03 & UC04 & UC05 & UC06 & UC07
-    COORD --- UC13 & UC14 & UC15
-    PROF --- UC05 & UC07
-    ADMIN --- UC17
-    DIR --- UC16
-    ENC -.- UC18
-
-    UC04 -.->|"«include»"| UC08
-    UC05 -.->|"«include»"| UC09
-    UC10 -.->|"«extend»"| UC05
-    UC06 -.->|"«include»"| UC11
-    UC07 -.->|"«include»"| UC12
-
-    classDef mvp fill:#E6F1FB,stroke:#185FA5,color:#0C447C;
-    classDef pos fill:#F1EFE8,stroke:#5F5E5A,color:#444441,stroke-dasharray:4 3;
-    classDef actor fill:#fff,stroke:#333,color:#111;
-    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC10,UC11,UC12 mvp;
-    class UC13,UC14,UC15,UC16,UC17,UC18 pos;
-    class COORD,PROF,ADMIN,DIR,ENC actor;
-```
-
-### Resumo das relações
-
-| Caso de uso base | Relação | Caso de uso relacionado | Motivo |
+| ID | Requisito não funcional | Família | De onde veio |
 |---|---|---|---|
-| Gerir alunos | `«include»` | Associar aluno à turma | O aluno fica sempre ligado a uma turma activa. |
-| Registar ocorrência | `«include»` | Associar alunos à ocorrência | Uma ocorrência tem pelo menos um aluno. |
-| Registar testemunha / interveniente | `«extend»` | Registar ocorrência | Passo opcional; indica-se se foi testemunha ou interveniente. |
-| Registar medida aplicada | `«include»` | Definir estado da medida | Estados: aplicada, em cumprimento, cumprida. |
-| Consultar histórico do aluno | `«include»` | Pesquisar aluno | Pesquisa por nome ou número de processo. |
+| **RNF01** | O sistema deve funcionar no computador e no telemóvel (interface web responsiva), mantendo todas as funcionalidades operacionais sem necessidade de deslocação horizontal. | De produto (usabilidade) | «uma solução web que possa ser usada no computador e no telemóvel (responsiva)» |
+| **RNF02** | A interface deve cumprir, pelo menos, o nível A das directrizes WCAG 2.2 (contraste adequado entre texto e fundo, etiquetas claras em todos os campos, texto alternativo em imagens informativas e navegação completa por teclado). | De produto (acessibilidade) | «seguir as regras de usabilidade (...) e de acessibilidade (WCAG 2.2)» |
+| **RNF03** | Todos os formulários devem validar os dados introduzidos e mostrar mensagens de erro específicas que indiquem qual o problema e como corrigi-lo. | De produto (usabilidade) | «mostrar mensagens de erro que expliquem como corrigir o problema» |
+| **RNF04** | O fluxo principal (registar ocorrência, associar alunos e registar medida) deve poder ser concluído em, no máximo, 3 ecrãs/passos de navegação após o início de sessão. | De produto (usabilidade) | «a interface deve ser amigável e seguir as regras de usabilidade (Nielsen)» |
+| **RNF05** | As pesquisas e consultas de turmas, alunos e histórico individual devem apresentar resultados em menos de 3 segundos em condições normais de ligação. | De produto (desempenho) | Boas práticas de usabilidade e resposta interactiva |
+| **RNF06** | As palavras-passe dos utilizadores devem ser guardadas cifradas com *hash* (através do Supabase Auth), nunca sendo armazenadas em texto simples. | De produto (segurança) | «autenticação por palavra-passe e acesso por perfil» |
+| **RNF07** | O acesso às rotas e aos dados na base de dados deve ser restringido por perfil através de controlo de rotas e políticas *Row Level Security* (RLS), garantindo que os dados sensíveis dos alunos só são visíveis a perfis autorizados. | De produto (segurança) | «de modo que cada perfil só veja e faça o que lhe é permitido» |
+| **RNF08** | A aplicação deve executar localmente a partir do código-fonte do repositório GitHub seguindo as instruções deste README, com publicação web opcional no Netlify. | Organizacional | «a aplicação deve executar localmente a partir do código do repositório» |
+| **RNF09** | Todos os dados de alunos, encarregados de educação e funcionários utilizados em desenvolvimento, testes e demonstração devem ser exclusivamente fictícios, em cumprimento da Lei n.º 22/11 (Lei da Protecção de Dados Pessoais). | Externo | «devem ser fictícios, em cumprimento da Lei n.º 22/11, de 17 de Junho» |
+| **RNF10** | Qualquer acesso futuro de encarregados de educação ao histórico do educando deve exigir autenticação dedicada e isolamento estrito aos dados do próprio educando, segundo a Lei n.º 22/11. | Externo | «em cumprimento da Lei n.º 22/11 (Lei da Protecção de Dados Pessoais)» |
 
 ---
 
-## 11. Fluxo principal
+## 10. Regras de negócio
+
+As regras de negócio correspondem às regras próprias do funcionamento escolar que o sistema deve respeitar, independentemente da tecnologia utilizada.
+
+| ID | Regra de negócio | De onde veio |
+|---|---|---|
+| **RN01** | Cada aluno deve possuir um número de processo único e estar associado a uma turma activa. | «organizar os dados dos alunos» / Decisões de âmbito |
+| **RN02** | Uma ocorrência escolar deve envolver, pelo menos, um aluno e pode envolver vários alunos em simultâneo, mesmo de turmas diferentes. | Cenário 1: «três alunos de turmas diferentes envolvem-se numa discussão» |
+| **RN03** | Cada pessoa adicional associada a uma ocorrência (professor ou funcionário) deve ter um papel definido: «testemunha» ou «interveniente». | «Registar testemunhas e intervenientes» / Cenário 1 |
+| **RN04** | Cada medida disciplinar é aplicada individualmente a um aluno envolvido numa ocorrência e deve possuir um dos seguintes estados: «aplicada», «em cumprimento» ou «cumprida». | «Registar medidas e decisões» / Cenário 2 / Decisões de âmbito |
+| **RN05** | Um professor só pode consultar e associar alunos e ocorrências pertencentes às suas próprias turmas; o coordenador de turno tem acesso a todas as turmas. | «acesso por perfil, de modo que cada perfil só veja e faça o que lhe é permitido» |
+| **RN06** | Apenas o coordenador de turno (e o administrador) podem gerir turmas, gerir alunos, registar testemunhas/intervenientes e aplicar ou actualizar medidas disciplinares. | Responsabilidades do coordenador de turno e matriz de perfis |
+| **RN07** | Uma turma arquivada preserva o histórico dos seus alunos e ocorrências, não devendo receber novas associações de alunos. | Integridade do histórico escolar |
+
+---
+
+## 11. Casos de uso e diagrama
+
+### 11.1 Casos de uso identificados
+
+Cada caso de uso representa um **objectivo completo** que um actor pretende atingir com o sistema. A autenticação (`RF01`) é uma pré-condição geral de todos os casos de uso, e não um caso de uso autónomo.
+
+| ID | Caso de uso | Actor principal | Fase | Requisitos e regras |
+|---|---|---|---|---|
+| **UC01** | Gerir turmas | Coordenador de Turno | MVP | RF02, RN06, RN07, RNF01, RNF07 |
+| **UC02** | Gerir alunos | Coordenador de Turno | MVP | RF03, RN01, RN06, RNF01, RNF07, RNF09 |
+| **UC03** | Registar ocorrência | Coordenador de Turno, Professor | MVP | RF04, RF05, RN02, RN05, RNF01, RNF03, RNF04 |
+| **UC04** | Registar testemunha ou interveniente | Coordenador de Turno | MVP | RF06, RN03, RN06, RNF03 |
+| **UC05** | Registar medida aplicada | Coordenador de Turno | MVP | RF07, RN04, RN06, RNF01, RNF03, RNF04 |
+| **UC06** | Consultar histórico do aluno | Coordenador de Turno, Professor | MVP | RF08, RN05, RNF01, RNF05, RNF07 |
+| **UC07** | Acompanhar cumprimento de medidas | Coordenador de Turno | Pós-MVP | RF09, RN04, RN06 |
+| **UC08** | Registar contacto com encarregado | Coordenador de Turno | Pós-MVP | RF10 |
+| **UC09** | Associar encarregado ao aluno | Coordenador de Turno | Pós-MVP | RF11 |
+| **UC10** | Consultar relatório de ocorrências por turma | Direcção Escolar | Pós-MVP | RF12 |
+| **UC11** | Gerir utilizadores e permissões | Administrador | Pós-MVP | RF13, RNF06, RNF07 |
+| **UC12** | Consultar histórico do educando | Encarregado de Educação | Futuro | RNF10 |
+
+### 11.2 Expressões rejeitadas
+
+As expressões seguintes foram analisadas mas **não entram como casos de uso** no diagrama:
+
+| Expressão rejeitada | Porque não é um caso de uso |
+|---|---|
+| **Autenticar-se / Terminar sessão** | Ninguém acede à Caderneta apenas para entrar ou sair do sistema: a autenticação (`RF01`) é uma **pré-condição** para executar os outros casos de uso. |
+| **Associar aluno à turma** | É um passo obrigatório dentro de «Gerir alunos» (`RN01`); sozinho, não satisfaz um objectivo independente do utilizador. |
+| **Associar alunos à ocorrência** | É um passo obrigatório dentro de «Registar ocorrência» (`RN02`), não um comportamento partilhado por vários casos de uso. |
+| **Definir estado da medida** | É apenas o preenchimento de um atributo obrigatório dentro de «Registar medida aplicada» (`RN04`). |
+| **Pesquisar aluno** | É um passo auxiliar dentro de «Consultar histórico do aluno» (e «Gerir alunos»), e não um objectivo final autónomo. |
+| **Gravar ocorrência na base de dados** | Descreve trabalho interno do sistema, e não um objectivo do actor. |
+
+### 11.3 Diagrama de casos de uso
+
+**Legenda:** elipses a verde representam os casos de uso do **produto mínimo obrigatório (MVP)**; elipses a cinzento tracejado representam funcionalidades **pós-MVP / futuras**. Apenas se usa `«extend»` entre `UC04` e `UC03` por se tratar de um comportamento opcional e condicionado a existir testemunha ou interveniente. Todos os casos de uso têm como pré-condição geral a autenticação por perfil (`RF01`).
+
+![Diagrama de casos de uso da Caderneta Digital](docs/img/diagrama-caso-de-uso.jpg)
+
+| Caso de uso que estende | Relação | Caso de uso base | Motivo |
+|---|---|---|---|
+| UC04: Registar testemunha ou interveniente | `«extend»` | UC03: Registar ocorrência | Opcional: apenas ocorre quando houve professores ou funcionários presentes na ocorrência (`RF06`, `RN03`), e apenas pelo Coordenador de Turno (`RN06`). |
+
+### 11.4 Especificação dos casos de uso principais
+
+Foram especificados em detalhe os dois casos de uso que constituem o núcleo do negócio da Caderneta Digital, aplicam regras de negócio críticas e possuem fluxos alternativos relevantes.
+
+#### UC03: Registar ocorrência
+
+| Campo | Descrição |
+|---|---|
+| **Identificador e nome** | UC03: Registar ocorrência |
+| **Actor principal** | Coordenador de Turno ou Professor |
+| **Actores secundários** | Nenhum. Os alunos envolvidos e eventuais funcionários testemunhas não interagem directamente com o sistema neste caso de uso. |
+| **Descrição breve** | O actor regista uma ocorrência escolar com a respectiva descrição detalhada e associa um ou mais alunos envolvidos. |
+| **Pré-condições** | O utilizador entrou no sistema (`RF01`). Existem turmas activas e alunos registados (`UC01` e `UC02`). |
+| **Fluxo principal** | 1. O actor indica que pretende registar uma nova ocorrência.<br>2. O sistema apresenta os campos da ocorrência (data, hora, local, tipo e relato) e a lista de alunos acessíveis ao perfil do actor (`RN05`).<br>3. O actor preenche os dados da ocorrência e selecciona um ou mais alunos envolvidos.<br>4. O sistema verifica que os campos obrigatórios estão preenchidos, que foi seleccionado pelo menos um aluno (`RN02`) e que o actor tem permissão sobre todos os alunos seleccionados (`RN05`).<br>5. O sistema regista a ocorrência, associa os alunos seleccionados e grava o autor do registo.<br>6. O sistema confirma o registo e apresenta a ocorrência na lista. |
+| **Fluxos alternativos** | **4a.** Falta algum campo obrigatório (data, local, tipo ou relato): o sistema não guarda o registo, mostra uma mensagem clara indicando o campo em falta e como corrigir (`RNF03`) e regressa ao passo 3.<br>**4b.** Nenhum aluno foi seleccionado (`RN02`): o sistema informa que a ocorrência exige pelo menos um aluno e regressa ao passo 3.<br>**4c.** Um professor tenta associar um aluno de uma turma que não lhe pertence (`RN05`): o sistema bloqueia a operação, informa a restrição de perfil (`RNF07`) e o caso de uso termina.<br>**6a.** O coordenador de turno pretende registar testemunhas ou intervenientes (`RN06`): executa-se o caso de uso estendido `UC04: Registar testemunha ou interveniente`. |
+| **Pós-condições** | A ocorrência fica registada e associada a cada aluno envolvido, passando a constar no respectivo histórico individual (`UC06`). |
+| **Regras de negócio** | RN02, RN03, RN05, RN06 |
+| **Requisitos não funcionais** | RNF01, RNF02, RNF03, RNF04, RNF07, RNF09 |
+
+#### UC05: Registar medida aplicada
+
+| Campo | Descrição |
+|---|---|
+| **Identificador e nome** | UC05: Registar medida aplicada |
+| **Actor principal** | Coordenador de Turno |
+| **Actores secundários** | Nenhum. |
+| **Descrição breve** | O coordenador de turno regista uma medida ou decisão disciplinar aplicada a um aluno envolvido numa ocorrência e define o seu estado. |
+| **Pré-condições** | O coordenador de turno (ou administrador) entrou no sistema (`RF01`, `RN06`). Existe pelo menos uma ocorrência registada com aluno associado (`UC03`). |
+| **Fluxo principal** | 1. O coordenador indica que pretende registar uma medida disciplinar.<br>2. O sistema apresenta as ocorrências com alunos envolvidos e pede a descrição, a data e o estado da medida.<br>3. O coordenador selecciona o par aluno–ocorrência, preenche a descrição e a data, e escolhe o estado («aplicada», «em cumprimento» ou «cumprida»).<br>4. O sistema verifica que o actor tem perfil autorizado (`RN06`), que o par aluno–ocorrência é válido e que o estado escolhido pertence à lista válida (`RN04`).<br>5. O sistema regista a medida associada ao aluno naquela ocorrência.<br>6. O sistema confirma o registo e actualiza a listagem de medidas. |
+| **Fluxos alternativos** | **4a.** Faltam campos obrigatórios (descrição, data ou aluno–ocorrência): o sistema não regista a medida, indica claramente como corrigir (`RNF03`) e regressa ao passo 3.<br>**4b.** O estado indicado não é válido (`RN04`): o sistema rejeita o registo e pede a selecção de um estado válido.<br>**4c.** Um utilizador sem perfil de coordenador ou administrador tenta aceder à funcionalidade (`RN06`): o sistema bloqueia o acesso (`RNF07`) e o caso de uso termina. |
+| **Pós-condições** | A medida fica registada com o seu estado e passa a aparecer no histórico individual do aluno (`UC06`). |
+| **Regras de negócio** | RN04, RN06 |
+| **Requisitos não funcionais** | RNF01, RNF02, RNF03, RNF04, RNF07, RNF09 |
+
+---
+
+## 12. Fluxo principal
 
 Fluxo do Coordenador, desde o login até à consulta do histórico (o caminho mais curto e mais frequente do produto).
 
@@ -338,7 +365,7 @@ flowchart TD
 
 ---
 
-## 12. Modelo conceptual de dados
+## 13. Modelo conceptual de dados
 
 > Proposta de partida derivada dos requisitos, a implementar na base de dados **Supabase**. Ajustar ao esquema real.
 
@@ -404,7 +431,7 @@ erDiagram
 
 ---
 
-## 13. Histórias de utilizador e issues
+## 14. Histórias de utilizador e issues
 
 Cada história é uma **issue** no GitHub. As 7 issues do produto mínimo levam a etiqueta `produto-minimo`.
 
@@ -435,7 +462,7 @@ flowchart LR
 
 ---
 
-## 14. Decisões de âmbito
+## 15. Decisões de âmbito
 
 | Pedido | Decisão | Justificação |
 |---|---|---|
@@ -449,7 +476,7 @@ flowchart LR
 
 ---
 
-## 15. Roadmap
+## 16. Roadmap
 
 | Fase | Conteúdo | Issues | Estado |
 |---|---|---|---|
@@ -462,7 +489,7 @@ flowchart LR
 
 ---
 
-## 16. Como executar localmente
+## 17. Como executar localmente
 
 > A aplicação tem de executar localmente a partir do código deste repositório. Os comandos abaixo assumem um projecto React + TypeScript com Supabase; **confirmar scripts e nomes de variáveis** com o código real.
 
@@ -491,7 +518,7 @@ npm run dev
 
 ---
 
-## 17. Links do projecto
+## 18. Links do projecto
 
 | Recurso | Ligação |
 |---|---|
@@ -503,7 +530,7 @@ npm run dev
 
 ---
 
-## 18. Estado do projecto e privacidade
+## 19. Estado do projecto e privacidade
 
 O projecto encontra-se **em desenvolvimento**. As funcionalidades serão implementadas progressivamente ao longo das Sprints, de acordo com o planeamento estabelecido pela equipa.
 
@@ -515,7 +542,7 @@ O projecto encontra-se **em desenvolvimento**. As funcionalidades serão impleme
 
 ---
 
-## 19. Contribuidores
+## 20. Contribuidores
 
 Obrigado a todos os que tornam a Caderneta possível.
 
