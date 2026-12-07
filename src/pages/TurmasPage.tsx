@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+
 import { Archive, ArchiveRestore, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+
 import { FormError } from '../components/FormError';
+
 import { FormField } from '../components/FormField';
+
 import { supabase } from '../lib/supabase';
+
 import {
   listarTurmas,
   listarProfessores,
@@ -12,6 +17,7 @@ import {
   definirEstadoArquivoTurma,
   eliminarTurma as eliminarTurmaService,
 } from '../services/turmasService';
+
 import type {
   TurmaRow,
   ProfessorRow,
@@ -37,9 +43,17 @@ const FORM_VAZIO: TurmaForm = {
 };
 
 function mensagemErro(acao: string, detalhe: string): string {
+  if (
+    detalhe.includes('23505') ||
+    detalhe.toLocaleLowerCase('pt').includes('já existe uma turma com esse código')
+  ) {
+    return 'Já existe uma turma com esse código. Escolha outro código.';
+  }
+
   if (detalhe.includes('23503')) {
     return `Não foi possível ${acao}: existem alunos associados a esta turma.`;
   }
+
   return `Não foi possível ${acao}. ${detalhe}`;
 }
 
@@ -55,6 +69,9 @@ export function TurmasPage() {
   const [filter, setFilter] = useState<EstadoFiltro>('ativas');
   const [form, setForm] = useState<TurmaForm>(FORM_VAZIO);
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [turmaParaEliminar, setTurmaParaEliminar] =
+    useState<TurmaRegisto | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadData = useCallback(async () => {
     if (!supabase) {
@@ -73,6 +90,7 @@ export function TurmasPage() {
       ]);
 
       const counts: Record<number, number> = {};
+
       for (const aluno of alunosResult) {
         if (aluno.turma_id === null) continue;
         counts[aluno.turma_id] = (counts[aluno.turma_id] ?? 0) + 1;
@@ -98,16 +116,22 @@ export function TurmasPage() {
 
   const turmasVisiveis = useMemo(() => {
     const termo = search.trim().toLocaleLowerCase('pt');
+
     return turmas.filter((turma) => {
       const correspondeEstado =
-        filter === 'todas' || (filter === 'arquivadas' ? turma.arquivada : !turma.arquivada);
-      const professor = professores.find((item) => item.id === turma.professor_id)?.nome ?? '';
+        filter === 'todas' ||
+        (filter === 'arquivadas' ? turma.arquivada : !turma.arquivada);
+
+      const professor =
+        professores.find((item) => item.id === turma.professor_id)?.nome ?? '';
+
       const correspondePesquisa = [
         turma.nome,
         turma.ano_classe,
         turma.curso ?? '',
         professor,
       ].some((valor) => valor.toLocaleLowerCase('pt').includes(termo));
+
       return correspondeEstado && correspondePesquisa;
     });
   }, [filter, professores, search, turmas]);
@@ -132,10 +156,12 @@ export function TurmasPage() {
 
   async function guardarTurma(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     if (!supabase) return;
 
     const nome = form.nome.trim();
     const anoClasse = form.anoClasse.trim();
+
     if (!nome || !anoClasse) {
       setError('Preencha o nome da turma e o ano/classe.');
       return;
@@ -166,6 +192,7 @@ export function TurmasPage() {
       await loadData();
     } catch (erro) {
       const detalhe = erro instanceof Error ? erro.message : String(erro);
+
       setError(
         mensagemErro(
           editingId === null ? 'criar a turma' : 'actualizar a turma',
@@ -181,6 +208,7 @@ export function TurmasPage() {
     if (!supabase) return;
 
     const arquivada = !turma.arquivada;
+
     setError('');
     setNotice('');
 
@@ -190,6 +218,7 @@ export function TurmasPage() {
       await loadData();
     } catch (erro) {
       const detalhe = erro instanceof Error ? erro.message : String(erro);
+
       setError(
         mensagemErro(
           arquivada ? 'arquivar a turma' : 'reactivar a turma',
@@ -199,19 +228,29 @@ export function TurmasPage() {
     }
   }
 
-  async function eliminarTurma(turma: TurmaRegisto) {
+  function pedirConfirmacaoEliminacao(turma: TurmaRegisto) {
     if (!supabase) return;
 
     const quantidadeAlunos = alunosPorTurma[turma.id] ?? 0;
+
     if (quantidadeAlunos > 0) {
-      setError('Esta turma tem alunos associados. Transfira-os para outra turma antes de a eliminar.');
+      setError(
+        'Esta turma tem alunos associados. Transfira-os para outra turma antes de a eliminar.',
+      );
       return;
     }
 
-    if (!window.confirm(`Tem a certeza de que pretende eliminar a turma "${turma.nome}"? Esta acção não pode ser desfeita.`)) {
-      return;
-    }
+    setError('');
+    setNotice('');
+    setTurmaParaEliminar(turma);
+  }
 
+  async function confirmarEliminacao() {
+    if (!supabase || !turmaParaEliminar || deleting) return;
+
+    const turma = turmaParaEliminar;
+
+    setDeleting(true);
     setError('');
     setNotice('');
 
@@ -219,11 +258,18 @@ export function TurmasPage() {
       await eliminarTurmaService(turma.id);
       setNotice('Turma eliminada com sucesso.');
 
-      if (editingId === turma.id) cancelarEdicao();
+      if (editingId === turma.id) {
+        cancelarEdicao();
+      }
+
+      setTurmaParaEliminar(null);
       await loadData();
     } catch (erro) {
       const detalhe = erro instanceof Error ? erro.message : String(erro);
       setError(mensagemErro('eliminar a turma', detalhe));
+      setTurmaParaEliminar(null);
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -231,7 +277,9 @@ export function TurmasPage() {
     <section aria-labelledby="turmas-title">
       <div className="card">
         <span className="badge">Módulo 2 &middot; Issue #2 (RF02)</span>
-        <h1 id="turmas-title" style={{ margin: '0.6rem 0 0.35rem' }}>Gestão de Turmas</h1>
+        <h1 id="turmas-title" style={{ margin: '0.6rem 0 0.35rem' }}>
+          Gestão de Turmas
+        </h1>
         <p className="muted" style={{ marginTop: 0 }}>
           Crie, consulte, edite, arquive ou elimine turmas escolares.
         </p>
@@ -251,6 +299,7 @@ export function TurmasPage() {
         <h2 style={{ marginTop: 0, fontSize: '1.15rem' }}>
           {editingId === null ? 'Adicionar turma' : 'Editar turma'}
         </h2>
+
         <form onSubmit={guardarTurma} noValidate>
           <div className="turma-form-grid">
             <FormField
@@ -263,6 +312,7 @@ export function TurmasPage() {
               maxLength={100}
               required
             />
+
             <FormField
               id="turma-ano"
               name="ano_classe"
@@ -273,6 +323,7 @@ export function TurmasPage() {
               maxLength={50}
               required
             />
+
             <FormField
               id="turma-curso"
               name="curso"
@@ -282,8 +333,11 @@ export function TurmasPage() {
               placeholder="Ex.: Ciências e Tecnologias"
               maxLength={100}
             />
+
             <div className="form-field">
-              <label className="form-label" htmlFor="turma-professor">Professor responsável (opcional)</label>
+              <label className="form-label" htmlFor="turma-professor">
+                Professor responsável (opcional)
+              </label>
               <select
                 id="turma-professor"
                 className="form-input"
@@ -292,19 +346,34 @@ export function TurmasPage() {
               >
                 <option value="">Sem professor associado</option>
                 {professores.map((professor) => (
-                  <option key={professor.id} value={professor.id}>{professor.nome}</option>
+                  <option key={professor.id} value={professor.id}>
+                    {professor.nome}
+                  </option>
                 ))}
               </select>
             </div>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-            <button type="submit" className="btn btn-primary" disabled={saving || !supabase}>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={saving || !supabase}
+            >
               <Plus size={16} aria-hidden="true" />
-              {saving ? 'A guardar...' : editingId === null ? 'Criar turma' : 'Guardar alterações'}
+              {saving
+                ? 'A guardar...'
+                : editingId === null
+                  ? 'Criar turma'
+                  : 'Guardar alterações'}
             </button>
+
             {editingId !== null && (
-              <button type="button" className="btn btn-secondary" onClick={cancelarEdicao}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={cancelarEdicao}
+              >
                 <X size={16} aria-hidden="true" /> Cancelar edição
               </button>
             )}
@@ -315,6 +384,7 @@ export function TurmasPage() {
       <div className="card">
         <div className="turma-list-header">
           <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Turmas registadas</h2>
+
           <div className="turma-search">
             <Search size={17} aria-hidden="true" />
             <input
@@ -352,7 +422,9 @@ export function TurmasPage() {
           <p className="muted">Ligue o Supabase para consultar os registos.</p>
         ) : turmasVisiveis.length === 0 ? (
           <p className="muted">
-            {search ? 'Não foram encontradas turmas para esta pesquisa.' : 'Ainda não existem turmas nesta lista.'}
+            {search
+              ? 'Não foram encontradas turmas para esta pesquisa.'
+              : 'Ainda não existem turmas nesta lista.'}
           </p>
         ) : (
           <div className="table-wrap">
@@ -368,10 +440,14 @@ export function TurmasPage() {
                   <th scope="col">Acções</th>
                 </tr>
               </thead>
+
               <tbody>
                 {turmasVisiveis.map((turma) => {
-                  const professor = professores.find((item) => item.id === turma.professor_id);
+                  const professor = professores.find(
+                    (item) => item.id === turma.professor_id,
+                  );
                   const quantidadeAlunos = alunosPorTurma[turma.id] ?? 0;
+
                   return (
                     <tr key={turma.id}>
                       <td><strong>{turma.nome}</strong></td>
@@ -394,6 +470,7 @@ export function TurmasPage() {
                           >
                             <Pencil size={15} aria-hidden="true" /> Editar
                           </button>
+
                           <button
                             type="button"
                             className="btn btn-secondary btn-compact"
@@ -405,12 +482,17 @@ export function TurmasPage() {
                               : <Archive size={15} aria-hidden="true" />}
                             {turma.arquivada ? 'Reactivar' : 'Arquivar'}
                           </button>
+
                           <button
                             type="button"
                             className="btn btn-danger btn-compact"
-                            onClick={() => void eliminarTurma(turma)}
+                            onClick={() => pedirConfirmacaoEliminacao(turma)}
                             disabled={quantidadeAlunos > 0}
-                            title={quantidadeAlunos > 0 ? 'Transfira os alunos antes de eliminar a turma.' : undefined}
+                            title={
+                              quantidadeAlunos > 0
+                                ? 'Transfira os alunos antes de eliminar a turma.'
+                                : undefined
+                            }
                             aria-label={`Eliminar ${turma.nome}`}
                           >
                             <Trash2 size={15} aria-hidden="true" /> Eliminar
@@ -425,6 +507,73 @@ export function TurmasPage() {
           </div>
         )}
       </div>
+
+      {turmaParaEliminar && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem',
+            backgroundColor: 'rgba(0, 0, 0, 0.55)',
+          }}
+        >
+          <div
+            className="card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirmar-eliminacao-titulo"
+            style={{
+              width: '100%',
+              maxWidth: '440px',
+              backgroundColor: 'var(--card-bg, #fff)',
+              boxShadow: '0 12px 40px rgba(0, 0, 0, 0.25)',
+            }}
+          >
+            <h2 id="confirmar-eliminacao-titulo" style={{ marginTop: 0 }}>
+              Eliminar turma
+            </h2>
+
+            <p>
+              Tem a certeza de que pretende eliminar a turma{' '}
+              <strong>{turmaParaEliminar.nome}</strong>?
+            </p>
+
+            <p className="muted">Esta ação não pode ser desfeita.</p>
+
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'flex-end',
+                gap: '0.6rem',
+                flexWrap: 'wrap',
+                marginTop: '1.5rem',
+              }}
+            >
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setTurmaParaEliminar(null)}
+                disabled={deleting}
+              >
+                Cancelar
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={() => void confirmarEliminacao()}
+                disabled={deleting}
+              >
+                {deleting ? 'A eliminar...' : 'Eliminar turma'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
