@@ -49,7 +49,22 @@
   - **Impedimentos:** Nenhum.
 
 ### Dia 08/12/2026
-*(A registar em 08/12/2026)*
+- **Milicrisney dos Santos:**
+  - **Fiz:** Revi e integrei o **PR #42** (Briana — Issue #5, testemunhas e intervenientes em `OcorrenciasPage.tsx`); acompanhei a actualização das *issues* no quadro Kanban, revi algumas partes do código do projecto e registei a reunião diária de 08/12 em `sprints/sprint-4.md`.
+  - **Vou fazer:** Preparar a Revisão, Retrospectiva, medidas de fluxo e fecho da Sprint 4 em 09/12 (incluindo a *tag* `sprint-4`).
+  - **Impedimentos:** Nenhum.
+- **Rodolfo Guzman:**
+  - **Fiz:** Com a minha parte de serviços da Sprint 4 já concluída, fiz uma revisão leve do código integrado no repositório.
+  - **Vou fazer:** Participar na Revisão e Retrospectiva da Sprint 4 em 09/12 e preparar a publicação da aplicação no Netlify na Sprint 5.
+  - **Impedimentos:** Nenhum.
+- **Briana Vicente:**
+  - **Fiz:** Revi e integrei os **PR #39** (`README.md`/casos de uso) e **PR #41** (`sprints/sprint-4.md`); concluí a **Issue #5** (`RF06` — Testemunhas e intervenientes) na *branch* `briana/issue-5-testemunhas-intervenientes` (commit `ee2c8a0`, integrada no **PR #42**): integrei em `OcorrenciasPage.tsx` a selecção de professores via `listarProfessores()` (`turmasService.ts`) e os tipos/funções de `ocorrenciasService.ts`, permitindo definir cada participante como testemunha ou interveniente, adicionar vários sem duplicação, remover antes de guardar, registar ocorrências com ou sem participantes via `criarOcorrencia()` e consultar os registos no histórico do aluno; validei com `npm run build`, `git diff --check` e `npm run dev`.
+  - **Vou fazer:** Participar na validação de ponta a ponta e no fecho da Sprint 4 em 09/12.
+  - **Impedimentos:** Nenhum.
+- **Elizandra Manuel:**
+  - **Fiz:** Com a Issue #6 já concluída na Sprint 4, fiz uma leitura rápida dos módulos integrados pelos colegas.
+  - **Vou fazer:** Participar na Revisão e Retrospectiva da Sprint 4 em 09/12.
+  - **Impedimentos:** Nenhum.
 
 ### Dia 09/12/2026
 *(A registar em 09/12/2026)*
@@ -59,9 +74,9 @@
 ## 3. Contribuições e Revisões da Sprint
 | Membro | Contribuição na Sprint 4 (código/testes/docs + PR) | Revisão feita a um colega (PR) |
 |---|---|---|
-| **Milicrisney dos Santos** | PR #33 (`historicoService.ts`), PR #36 (`sprint-4.md`), PR #38 (`HistoricoAlunoPage.tsx` — Issue #7), PR `docs/actualiza-requisitos-casos-de-uso` (melhoria em grupo de requisitos/casos de uso no `README.md`) e registo da diária de 07/12. | Reviu e integrou PR #35 (Elizandra), PR #37 (Rodolfo) e PR #40 (Briana). |
+| **Milicrisney dos Santos** | PR #33 (`historicoService.ts`), PR #36 e PR #41 (`sprint-4.md`), PR #38 (`HistoricoAlunoPage.tsx` — Issue #7), PR #39 (`README.md` e diagrama UML) e registo da diária de 08/12. | Reviu e integrou PR #35 (Elizandra), PR #37 (Rodolfo), PR #40 e PR #42 (Briana). |
 | **Rodolfo Guzman** | Ajuste RLS no Supabase (`aluno_ocorrencia`), PR #37 (`ocorrenciasService.ts` e ajustes em turmas) e melhoria em grupo dos requisitos e diagrama de casos de uso. | Reviu e integrou PR #34 (Briana) e PR #36 (Milicrisney). |
-| **Briana Vicente** | PR #34 e PR #40 (`OcorrenciasPage.tsx` integrada com Supabase, validações e resolução de conflito em `src/index.css` — Issue #4) e melhoria em grupo dos requisitos e casos de uso. | Reviu e integrou PR #33 (Milicrisney). |
+| **Briana Vicente** | PR #34 e PR #40 (Issue #4 — Ocorrências com Supabase), PR #42 (Issue #5 — Testemunhas e intervenientes em `OcorrenciasPage.tsx`) e melhoria em grupo do `README.md`. | Reviu e integrou PR #33, PR #39 e PR #41 (Milicrisney). |
 | **Elizandra Manuel** | PR #35 (`MedidasPage.tsx` e `medidasService.ts` — Issue #6) e melhoria em grupo dos requisitos e casos de uso. | Reviu e integrou PR #38 (Milicrisney — Issue #7). |
 
 ---
