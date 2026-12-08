@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { listarAlunos, type AlunoRow } from '../services/alunosService';
-import { criarOcorrencia } from '../services/ocorrenciasService';
+import { listarProfessores, type ProfessorRow } from '../services/turmasService';
+import {
+  criarOcorrencia,
+  type PapelParticipante,
+  type ParticipanteOcorrenciaInput,
+} from '../services/ocorrenciasService';
 
 export function OcorrenciasPage() {
   const [data, setData] = useState('');
@@ -8,33 +13,97 @@ export function OcorrenciasPage() {
   const [local, setLocal] = useState('');
   const [tipo, setTipo] = useState('');
   const [descricao, setDescricao] = useState('');
-  const [alunosSelecionados, setAlunosSelecionados] = useState<number[]>([]);
 
   const [alunos, setAlunos] = useState<AlunoRow[]>([]);
-  const [carregandoAlunos, setCarregandoAlunos] = useState(true);
+  const [alunosSelecionados, setAlunosSelecionados] = useState<number[]>([]);
+
+  const [professores, setProfessores] = useState<ProfessorRow[]>([]);
+  const [professorSelecionado, setProfessorSelecionado] = useState('');
+  const [papelSelecionado, setPapelSelecionado] =
+    useState<PapelParticipante>('testemunha');
+
+  const [participantesSelecionados, setParticipantesSelecionados] =
+    useState<ParticipanteOcorrenciaInput[]>([]);
+
+  const [carregandoDados, setCarregandoDados] = useState(true);
   const [aRegistar, setARegistar] = useState(false);
   const [mensagem, setMensagem] = useState('');
   const [erro, setErro] = useState('');
 
   useEffect(() => {
-    async function carregarAlunos() {
+    async function carregarDados() {
       try {
         setErro('');
-        const dados = await listarAlunos();
-        setAlunos(dados);
+
+        const [listaAlunos, listaProfessores] = await Promise.all([
+          listarAlunos(),
+          listarProfessores(),
+        ]);
+
+        setAlunos(listaAlunos);
+        setProfessores(listaProfessores);
       } catch (error) {
         setErro(
           error instanceof Error
             ? error.message
-            : 'Não foi possível carregar os alunos.'
+            : 'Não foi possível carregar os dados.'
         );
       } finally {
-        setCarregandoAlunos(false);
+        setCarregandoDados(false);
       }
     }
 
-    void carregarAlunos();
+    void carregarDados();
   }, []);
+
+  function adicionarParticipante() {
+    setErro('');
+    setMensagem('');
+
+    if (!professorSelecionado) {
+      setErro('Seleccione um professor.');
+      return;
+    }
+
+    const professor = professores.find(
+      (item) => item.id === professorSelecionado
+    );
+
+    if (!professor) {
+      setErro('O professor seleccionado não foi encontrado.');
+      return;
+    }
+
+    const jaAdicionado = participantesSelecionados.some(
+      (participante) => participante.utilizador_id === professor.id
+    );
+
+    if (jaAdicionado) {
+      setErro('Este professor já foi adicionado à ocorrência.');
+      return;
+    }
+
+    const novoParticipante: ParticipanteOcorrenciaInput = {
+      utilizador_id: professor.id,
+      nome: professor.nome,
+      papel: papelSelecionado,
+    };
+
+    setParticipantesSelecionados((atuais) => [
+      ...atuais,
+      novoParticipante,
+    ]);
+
+    setProfessorSelecionado('');
+  }
+
+  function removerParticipante(utilizadorId: string | null | undefined) {
+    setParticipantesSelecionados((atuais) =>
+      atuais.filter(
+        (participante) => participante.utilizador_id !== utilizadorId
+      )
+    );
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -57,6 +126,7 @@ export function OcorrenciasPage() {
         tipo,
         descricao,
         aluno_ids: alunosSelecionados,
+        participantes: participantesSelecionados,
       });
 
       setMensagem(`Ocorrência registada com sucesso. Número: ${id}`);
@@ -67,6 +137,9 @@ export function OcorrenciasPage() {
       setTipo('');
       setDescricao('');
       setAlunosSelecionados([]);
+      setParticipantesSelecionados([]);
+      setProfessorSelecionado('');
+      setPapelSelecionado('testemunha');
     } catch (error) {
       setErro(
         error instanceof Error
@@ -80,17 +153,18 @@ export function OcorrenciasPage() {
 
   return (
     <section className="card" aria-labelledby="ocorrencias-title">
-      <span className="badge">Módulo 3 · Issue #4</span>
+      <span className="badge">Módulo 3 · Registo de Ocorrências</span>
 
       <h1 id="ocorrencias-title">Registo de Ocorrências</h1>
 
       <p className="muted">
-        Registe uma ocorrência escolar e identifique os alunos envolvidos.
+        Registe uma ocorrência escolar e identifique os alunos,
+        testemunhas e intervenientes.
       </p>
 
       <form className="ocorrencias-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="data">Data da ocorrência</label>
+          <label htmlFor="data">Data</label>
           <input
             id="data"
             type="date"
@@ -101,7 +175,7 @@ export function OcorrenciasPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="hora">Hora da ocorrência</label>
+          <label htmlFor="hora">Hora</label>
           <input
             id="hora"
             type="time"
@@ -111,13 +185,13 @@ export function OcorrenciasPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="local">Local da ocorrência</label>
+          <label htmlFor="local">Local</label>
           <input
             id="local"
             type="text"
             value={local}
             onChange={(e) => setLocal(e.target.value)}
-            placeholder="Ex.: Sala 12, pátio, laboratório..."
+            placeholder="Ex.: Sala 2"
             required
           />
         </div>
@@ -131,58 +205,139 @@ export function OcorrenciasPage() {
             required
           >
             <option value="">Seleccione o tipo</option>
-            <option value="comportamento">Comportamento inadequado</option>
-            <option value="conflito">Conflito entre alunos</option>
+            <option value="comportamento">Comportamento</option>
+            <option value="conflito">Conflito</option>
             <option value="indisciplina">Indisciplina</option>
             <option value="outro">Outro</option>
           </select>
         </div>
 
         <div className="form-group">
-          <label htmlFor="descricao">Descrição da ocorrência</label>
+          <label htmlFor="descricao">Descrição</label>
           <textarea
             id="descricao"
             value={descricao}
             onChange={(e) => setDescricao(e.target.value)}
-            placeholder="Descreva o que aconteceu..."
             rows={4}
+            placeholder="Descreva o que aconteceu..."
             required
           />
         </div>
 
-        <div className="form-group">
-          <fieldset>
-            <legend>Alunos envolvidos</legend>
+        <fieldset>
+          <legend>Alunos envolvidos</legend>
 
-            {carregandoAlunos ? (
-              <p>Carregando alunos...</p>
-            ) : alunos.length === 0 ? (
-              <p>Não existem alunos registados.</p>
-            ) : (
-              alunos.map((aluno) => (
-                <label key={aluno.id}>
-                  <input
-                    type="checkbox"
-                    checked={alunosSelecionados.includes(aluno.id)}
-                    onChange={(e) => {
-                      if (e.target.checked) {
-                        setAlunosSelecionados((anteriores) => [
-                          ...anteriores,
-                          aluno.id,
-                        ]);
-                      } else {
-                        setAlunosSelecionados((anteriores) =>
-                          anteriores.filter((id) => id !== aluno.id)
-                        );
-                      }
-                    }}
-                  />
-                  {aluno.nome}
-                </label>
-              ))
-            )}
-          </fieldset>
-        </div>
+          {carregandoDados ? (
+            <p>Carregando alunos...</p>
+          ) : alunos.length === 0 ? (
+            <p>Não existem alunos disponíveis.</p>
+          ) : (
+            alunos.map((aluno) => (
+              <label key={aluno.id}>
+                <input
+                  type="checkbox"
+                  checked={alunosSelecionados.includes(aluno.id)}
+                  onChange={(e) => {
+                    setAlunosSelecionados((atuais) =>
+                      e.target.checked
+                        ? [...atuais, aluno.id]
+                        : atuais.filter((id) => id !== aluno.id)
+                    );
+                  }}
+                />
+                {aluno.nome}
+              </label>
+            ))
+          )}
+        </fieldset>
+
+        <fieldset>
+          <legend>Testemunhas e intervenientes</legend>
+
+          <p className="muted">
+            Esta secção é opcional. Pode adicionar várias pessoas ou
+            registar a ocorrência sem testemunhas.
+          </p>
+
+          <div className="form-group">
+            <label htmlFor="professor">Professor</label>
+            <select
+              id="professor"
+              value={professorSelecionado}
+              onChange={(e) => setProfessorSelecionado(e.target.value)}
+              disabled={carregandoDados}
+            >
+              <option value="">Seleccione um professor</option>
+
+              {professores.map((professor) => (
+                <option key={professor.id} value={professor.id}>
+                  {professor.nome}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="papel">Papel na ocorrência</label>
+            <select
+              id="papel"
+              value={papelSelecionado}
+              onChange={(e) =>
+                setPapelSelecionado(e.target.value as PapelParticipante)
+              }
+            >
+              <option value="testemunha">Testemunha</option>
+              <option value="interveniente">Interveniente</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            className="btn"
+            onClick={adicionarParticipante}
+            disabled={carregandoDados || professores.length === 0}
+          >
+            Adicionar pessoa
+          </button>
+
+          {professores.length === 0 && !carregandoDados && (
+            <p className="muted">
+              Não existem professores disponíveis para seleccionar.
+            </p>
+          )}
+
+          {participantesSelecionados.length > 0 && (
+            <div className="participantes-lista">
+              <h3>Pessoas adicionadas</h3>
+
+              {participantesSelecionados.map((participante) => (
+                <div
+                  className="participante-item"
+                  key={participante.utilizador_id}
+                >
+                  <span>
+                    <strong>{participante.nome}</strong>
+                    {' — '}
+                    {participante.papel === 'testemunha'
+                      ? 'Testemunha'
+                      : 'Interveniente'}
+                  </span>
+
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() =>
+                      removerParticipante(participante.utilizador_id)
+                    }
+                    aria-label={`Remover ${participante.nome}`}
+                  >
+                    Remover
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </fieldset>
 
         {mensagem && <p role="status">{mensagem}</p>}
         {erro && <p role="alert">{erro}</p>}
@@ -190,7 +345,7 @@ export function OcorrenciasPage() {
         <button
           type="submit"
           className="btn btn-primary"
-          disabled={aRegistar || carregandoAlunos}
+          disabled={aRegistar || carregandoDados}
         >
           {aRegistar ? 'A registar...' : 'Registar ocorrência'}
         </button>
