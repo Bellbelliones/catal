@@ -10,6 +10,7 @@ import { AlunosPage } from './pages/AlunosPage';
 import { OcorrenciasPage } from './pages/OcorrenciasPage';
 import { MedidasPage } from './pages/MedidasPage';
 import { HistoricoAlunoPage } from './pages/HistoricoAlunoPage';
+import { RelatorioTurmasPage } from './pages/RelatorioTurmasPage';
 
 export function App() {
   return (
@@ -64,6 +65,14 @@ export function App() {
               element={
                 <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/historico']}>
                   <HistoricoAlunoPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/relatorios"
+              element={
+                <ProtectedRoute allowedProfiles={ROUTE_PERMISSIONS['/relatorios']}>
+                  <RelatorioTurmasPage />
                 </ProtectedRoute>
               }
             />

@@ -10,6 +10,7 @@ const navItems = [
   { to: '/ocorrencias', label: 'Ocorrências' },
   { to: '/medidas', label: 'Medidas' },
   { to: '/historico', label: 'Histórico' },
+  { to: '/relatorios', label: 'Relatórios' },
 ];
 
 export function AppLayout() {
