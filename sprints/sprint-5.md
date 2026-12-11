@@ -31,7 +31,22 @@
   - **Impedimentos:** Indisponibilidade pontual no Dia 1 da Sprint 5 para a tarefa conjunta com o Rodolfo (reagendada para 11/12).
 
 ### Dia 11/12/2026
-*(A registar em 11/12/2026)*
+- **Milicrisney dos Santos:**
+  - **Fiz:** Por indisponibilidade de agenda ao longo do dia não consegui avançar nas tarefas técnicas planeadas; ao final do dia recolhi os relatos dos colegas, verifiquei as integrações na `main` (PRs #45, #46 e #47) e registei a reunião diária de 11/12 em `sprints/sprint-5.md`.
+  - **Vou fazer:** Em 12/12, realizar a análise da Actividade 11 (listagem de PRs por membro, classificação de comentários e comparação com Bacchelli & Bird, 2013), actualizar as secções finais do `README.md` (documentação técnica, manual do utilizador, relatório de testes e URL do Netlify) e avançar na montagem do relatório final em PDF.
+  - **Impedimentos:** Agenda totalmente ocupada durante o dia 11/12 (tarefas retomadas em 12/12).
+- **Rodolfo Guzman:**
+  - **Fiz:** Implementei e submeti no **PR #46** (`feat/issue-11-relatorio-de-ocorrencias`) o módulo extra pós-MVP **Relatório de Ocorrências por Turma** (`RF12` / Issue #11): desenvolvi `RelatorioTurmasPage.tsx` ligada ao serviço `relatoriosService.ts` (`gerarRelatorioOcorrenciasPorTurma()`), adicionei filtros por data inicial e final, cartões de resumo (total de ocorrências distintas e turmas consultadas), tabela por turma/ano/curso/total, estados de carregamento e mensagens de erro/sucesso; actualizei `permissions.ts` (acesso restrito ao Coordenador de Turno), `AppLayout.tsx` (opção «Relatórios» na navegação) e `App.tsx` (rota protegida `/relatorios`), mantendo o padrão visual do projecto.
+  - **Vou fazer:** Apoiar na correcção das limitações identificadas na auditoria da Briana (como a apresentação dos estados das medidas em telemóvel), concluir a análise da Actividade 11 com o Milicrisney e validar a versão final publicada no Netlify.
+  - **Impedimentos:** Nenhum.
+- **Briana Vicente:**
+  - **Fiz:** Dei continuidade à auditoria de usabilidade e acessibilidade e integrei o relatório no **PR #47** (`docs/auditoria-usabilidade-acessibilidade.md` na *branch* `briana/auditoria-usabilidade-acessibilidade`): aprofundei os testes no módulo de Histórico (alunos com e sem ocorrências, filtros e estados das medidas), confirmei o fluxo ponta a ponta (aluno → ocorrência → medida → histórico), identifiquei uma limitação de apresentação dos estados das medidas em telemóvel, revi as classificações das 10 heurísticas de Nielsen e os critérios WCAG 2.2 com base na especificação oficial do W3C (foco visível, navegação por teclado, redimensionamento de texto e contraste) e consolidei os resultados nos pontos 3 (Usabilidade) e 4 (Acessibilidade).
+  - **Vou fazer:** Corrigir os problemas identificados na auditoria (incluindo a apresentação dos estados das medidas em dispositivos móveis), repetir os testes e apoiar o fecho do relatório final.
+  - **Impedimentos:** Nenhum.
+- **Elizandra Manuel:**
+  - **Fiz:** Revi e integrei três Pull Requests na `main`: **PR #45** (`sprints/sprint-5.md`), **PR #46** (módulo de relatórios do Rodolfo) e **PR #47** (`docs/auditoria-usabilidade-acessibilidade.md` da Briana).
+  - **Vou fazer:** Apoiar na validação ponta a ponta da aplicação (local e online no Netlify), na revisão da documentação final do `README.md` e no fecho do relatório em PDF.
+  - **Impedimentos:** Nenhum.
 
 ### Dia 12/12/2026
 *(A registar em 12/12/2026)*
@@ -44,10 +59,10 @@
 ## 3. Contribuições e Revisões da Sprint
 | Membro | Contribuição na Sprint 5 (código/testes/docs + PR) | Revisão feita a um colega (PR) |
 |---|---|---|
-| **Milicrisney dos Santos** | Publicação da *tag* `sprint-4` e criação de `sprints/sprint-5.md` (`docs/sprint-5-arranque-10-12`). | *(A registar ao longo da Sprint 5)* |
-| **Rodolfo Guzman** | Configuração da conta Netlify, importação do repositório GitHub e publicação online da aplicação. | *(A registar ao longo da Sprint 5)* |
-| **Briana Vicente** | Arranque da auditoria de usabilidade, interface e acessibilidade WCAG 2.2 (em curso). | *(A registar ao longo da Sprint 5)* |
-| **Elizandra Manuel** | *(A registar ao longo da Sprint 5)* | Reviu e integrou o PR #44 (fecho da Sprint 4). |
+| **Milicrisney dos Santos** | Publicação da *tag* `sprint-4`, PR #45 (`sprints/sprint-5.md` — arranque) e registo da diária de 11/12 (`docs/sprint-5-diaria-11-12`). | *(A registar ao longo da Sprint 5)* |
+| **Rodolfo Guzman** | Publicação online da aplicação no Netlify e PR #46 (módulo pós-MVP Relatório de Ocorrências por Turma — `RelatorioTurmasPage.tsx`, `relatoriosService.ts`, `/relatorios`). | *(A registar ao longo da Sprint 5)* |
+| **Briana Vicente** | PR #47 (`docs/auditoria-usabilidade-acessibilidade.md` — auditoria funcional, 10 heurísticas de Nielsen e critérios WCAG 2.2). | *(A registar ao longo da Sprint 5)* |
+| **Elizandra Manuel** | Acompanhamento e validação das integrações da Sprint 5. | Reviu e integrou PR #44 (fecho Sprint 4), PR #45 (Milicrisney), PR #46 (Rodolfo) e PR #47 (Briana). |
 
 ---
 
