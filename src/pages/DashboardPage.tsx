@@ -33,6 +33,12 @@ const modulos = [
     descricao: 'Consultar todas as ocorrências e medidas individuais ordenadas por data.',
     to: '/historico',
   },
+  {
+    id: 'M6 · Issue #11',
+    titulo: 'Relatório de Ocorrências',
+    descricao: 'Consultar todas as ocorrências e medidas individuais ordenadas por data.',
+    to: '/relatorios',
+  },
 ];
 
 export function DashboardPage() {
@@ -63,7 +69,7 @@ export function DashboardPage() {
       <div className="grid-cards">
         {modulosPermitidos.map((m) => (
           <article key={m.id} className="card dashboard-card" style={{ marginBottom: 0 }}>
-                        <span className="badge">{m.id}</span>
+                        
             <h2 style={{ fontSize: '1.05rem', margin: '0.6rem 0 0.35rem' }}>{m.titulo}</h2>
             <p className="muted dashboard-description" style={{ fontSize: '0.9rem', marginTop: 0 }}>
               {m.descricao}

@@ -29,6 +29,7 @@ export const ROUTE_PERMISSIONS: Record<string, PerfilUtilizador[]> = {
   '/ocorrencias': TODOS_PERFIS,
   '/medidas': GESTAO_ESCOLAR,
   '/historico': TODOS_PERFIS,
+  '/relatorios': ['coordenador'],
 };
 
 export function canAccessRoute(perfil: PerfilUtilizador, path: string): boolean {
