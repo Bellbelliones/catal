@@ -34,7 +34,7 @@ export function LoginPage() {
       setEmailError('Introduza o seu endereço de e-mail institucional.');
       valid = false;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setEmailError('Formato de e-mail inválido. Exemplo: coordenador.demo@example.com');
+      setEmailError('Formato de e-mail inválido. Exemplo: nome.utilizador@escola.ao');
       valid = false;
     } else {
       setEmailError('');
@@ -87,9 +87,7 @@ export function LoginPage() {
       style={{ maxWidth: 460, margin: '1rem auto' }}
       aria-labelledby="login-title"
     >
-      <span className="badge">Módulo 1 &middot; RF01</span>
-
-      <h1 id="login-title" style={{ margin: '0.6rem 0 0.3rem' }}>
+      <h1 id="login-title" style={{ margin: '0 0 0.35rem' }}>
         Iniciar sessão
       </h1>
 
@@ -104,7 +102,7 @@ export function LoginPage() {
         <FormField
           id="email"
           name="email"
-          label="E-mail institucional (dados fictícios em demo)"
+          label="E-mail institucional"
           type="email"
           autoComplete="email"
           value={email}
@@ -112,7 +110,7 @@ export function LoginPage() {
             setEmail(event.target.value);
             if (emailError) setEmailError('');
           }}
-          placeholder="coordenador.demo@example.com"
+          placeholder="nome.utilizador@escola.ao"
           error={emailError}
           required
         />

@@ -153,18 +153,21 @@ export function OcorrenciasPage() {
 
   return (
     <section className="card" aria-labelledby="ocorrencias-title">
-      <span className="badge">Módulo 3 · Registo de Ocorrências</span>
-
-      <h1 id="ocorrencias-title">Registo de Ocorrências</h1>
+      <h1 id="ocorrencias-title" style={{ marginTop: 0 }}>
+        Registo de Ocorrências
+      </h1>
 
       <p className="muted">
         Registe uma ocorrência escolar e identifique os alunos,
-        testemunhas e intervenientes.
+        testemunhas e intervenientes. Os campos assinalados com{' '}
+        <span aria-hidden="true">*</span> são obrigatórios.
       </p>
 
       <form className="ocorrencias-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="data">Data</label>
+          <label htmlFor="data">
+            Data <span aria-hidden="true">*</span>
+          </label>
           <input
             id="data"
             type="date"
@@ -175,7 +178,7 @@ export function OcorrenciasPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="hora">Hora</label>
+          <label htmlFor="hora">Hora (opcional)</label>
           <input
             id="hora"
             type="time"
@@ -185,7 +188,9 @@ export function OcorrenciasPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="local">Local</label>
+          <label htmlFor="local">
+            Local <span aria-hidden="true">*</span>
+          </label>
           <input
             id="local"
             type="text"
@@ -197,7 +202,9 @@ export function OcorrenciasPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="tipo">Tipo de ocorrência</label>
+          <label htmlFor="tipo">
+            Tipo de ocorrência <span aria-hidden="true">*</span>
+          </label>
           <select
             id="tipo"
             value={tipo}
@@ -213,7 +220,9 @@ export function OcorrenciasPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="descricao">Descrição</label>
+          <label htmlFor="descricao">
+            Descrição <span aria-hidden="true">*</span>
+          </label>
           <textarea
             id="descricao"
             value={descricao}
@@ -225,7 +234,9 @@ export function OcorrenciasPage() {
         </div>
 
         <fieldset>
-          <legend>Alunos envolvidos</legend>
+          <legend>
+            Alunos envolvidos <span aria-hidden="true">*</span>
+          </legend>
 
           {carregandoDados ? (
             <p>Carregando alunos...</p>

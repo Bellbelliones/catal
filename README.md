@@ -2,7 +2,7 @@
 
 > Aplicação web para o registo e acompanhamento de **ocorrências escolares**, das **medidas aplicadas** e do **histórico individual** dos alunos. Projecto integrador de **Engenharia de Software I** (ISPTEC).
 
-![Estado](https://img.shields.io/badge/estado-em%20desenvolvimento-yellow)
+![Estado](https://img.shields.io/badge/estado-conclu%C3%ADdo%20(MVP%20%2B%20extra)-brightgreen)
 ![Issues MVP](https://img.shields.io/badge/issues%20MVP-7-blue)
 ![React](https://img.shields.io/badge/React-TypeScript-61DAFB)
 ![Supabase](https://img.shields.io/badge/base%20de%20dados-Supabase-3ECF8E)
@@ -29,10 +29,12 @@
 14. [Histórias de utilizador e issues](#14-histórias-de-utilizador-e-issues)
 15. [Decisões de âmbito](#15-decisões-de-âmbito)
 16. [Roadmap](#16-roadmap)
-17. [Como executar localmente](#17-como-executar-localmente)
-18. [Links do projecto](#18-links-do-projecto)
-19. [Estado do projecto e privacidade](#19-estado-do-projecto-e-privacidade)
-20. [Contribuidores](#20-contribuidores)
+17. [Documentação técnica (como instalar e executar localmente)](#17-documentação-técnica-como-instalar-e-executar-localmente)
+18. [Manual do utilizador](#18-manual-do-utilizador)
+19. [Relatório de testes](#19-relatório-de-testes)
+20. [Links do projecto](#20-links-do-projecto)
+21. [Estado do projecto e privacidade](#21-estado-do-projecto-e-privacidade)
+22. [Contribuidores](#22-contribuidores)
 
 ---
 
@@ -96,7 +98,7 @@ flowchart LR
 | **Briana** | Developer |
 | **Elizandra** | Developer |
 
-Perfis no GitHub na secção [Contribuidores](#20-contribuidores).
+Perfis no GitHub na secção [Contribuidores](#22-contribuidores).
 
 ---
 
@@ -480,19 +482,23 @@ flowchart LR
 
 | Fase | Conteúdo | Issues | Estado |
 |---|---|---|---|
-| **MVP** | Autenticação, turmas, alunos, ocorrências, testemunhas, medidas e histórico | 1 a 7 | Em curso |
+| **MVP** | Autenticação, turmas, alunos, ocorrências, testemunhas, medidas e histórico | 1 a 7 | Concluído |
 | **Pós-MVP A** | Acompanhamento do cumprimento das medidas | 8 | Planeado |
 | **Pós-MVP B** | Contactos e associação de encarregados de educação | 9, 10 | Planeado |
-| **Pós-MVP C** | Relatório simples de ocorrências por turma | 11 | Planeado |
+| **Pós-MVP C** | Relatório simples de ocorrências por turma (`RF12`) | 11 | Concluído (PR #46) |
 | **Pós-MVP D** | Gestão de utilizadores e permissões (Administrador) | 12 | Planeado |
 | **Futuro** | Acesso do Encarregado ao histórico do educando, reuniões, notificações | — | Em análise |
 
 ---
 
-## 17. Como executar localmente
+## 17. Documentação técnica (como instalar e executar localmente)
 
-> A aplicação tem de executar localmente a partir do código deste repositório. Os comandos abaixo assumem um projecto React + TypeScript com Supabase; **confirmar scripts e nomes de variáveis** com o código real.
+### Pré-requisitos
+- **Node.js** 18+ e **npm** 9+;
+- **Git** instalado;
+- Conta/projecto **Supabase** (com as tabelas e políticas RLS criadas a partir de `supabase/schema.sql` e dados fictícios de `supabase/seed.sql`). Sem `.env`, a aplicação arranca em **modo de demonstração local offline** para teste de autenticação e rotas por perfil.
 
+### Instalação e execução local
 ```bash
 # 1. Clonar o repositório
 git clone https://github.com/Bellbelliones/catal.git
@@ -501,48 +507,90 @@ cd catal
 # 2. Instalar dependências
 npm install
 
-# 3. Configurar o ambiente (ligação ao Supabase)
+# 3. Configurar as variáveis de ambiente (Supabase)
 cp .env.example .env
-# preencher no .env o URL e a chave pública do projecto Supabase
+# Preencher no .env:
+# VITE_SUPABASE_URL=<URL do projecto Supabase>
+# VITE_SUPABASE_ANON_KEY=<chave pública anon do Supabase>
 
 # 4. Arrancar a aplicação em modo de desenvolvimento
 npm run dev
+
+# 5. Validar compilação TypeScript e build de produção
+npm run build
 ```
+
+### Arquitectura do código
+- `src/context/AuthContext.tsx` e `src/lib/permissions.ts` — autenticação (Supabase Auth + modo demonstração offline) e matriz de permissões por perfil (`coordenador`, `professor`, `administrador`).
+- `src/components/ProtectedRoute.tsx` e `src/components/AppLayout.tsx` — protecção de rotas e navegação responsiva adaptada ao perfil.
+- `src/services/` — camada de acesso ao Supabase (`turmasService.ts`, `alunosService.ts`, `ocorrenciasService.ts`, `medidasService.ts`, `historicoService.ts`, `relatoriosService.ts`).
+- `src/pages/` — páginas dos 5 módulos do MVP e do módulo extra pós-MVP (`LoginPage.tsx`, `DashboardPage.tsx`, `TurmasPage.tsx`, `AlunosPage.tsx`, `OcorrenciasPage.tsx`, `MedidasPage.tsx`, `HistoricoAlunoPage.tsx`, `RelatorioTurmasPage.tsx`).
+- `supabase/schema.sql` e `supabase/seed.sql` — 7 tabelas relacionais, políticas *Row Level Security* (RLS) e dados fictícios de demonstração.
 
 | Ambiente | Onde | Dados |
 |---|---|---|
-| Desenvolvimento | Máquina local | Fictícios |
-| Demonstração | Netlify (a disponibilizar) | Fictícios |
+| Desenvolvimento | Máquina local (`http://localhost:5173`) | Estritamente fictícios |
+| Publicação online | [https://catalco.netlify.app/](https://catalco.netlify.app/) (Netlify + Supabase) | Estritamente fictícios |
 
-> **Dados:** em desenvolvimento e demonstração usam-se **apenas dados fictícios**. Nunca carregar dados reais de alunos.
+> **Dados:** em desenvolvimento, testes e demonstração usam-se **apenas dados fictícios** (Lei n.º 22/11). Nunca carregar dados reais de alunos.
 
 ---
 
-## 18. Links do projecto
+## 18. Manual do utilizador
+
+1. **Iniciar sessão (`/login`):** aceda à aplicação (localmente ou em [https://catalco.netlify.app/](https://catalco.netlify.app/)) e introduza o e-mail e a palavra-passe da conta fictícia atribuída ao seu perfil (**Coordenador de Turno**, **Professor** ou **Administrador**).
+2. **Painel inicial (`/`):** após autenticação, são mostrados apenas os módulos autorizados para o seu perfil:
+   - **Coordenador de Turno:** Turmas, Alunos, Ocorrências, Medidas, Histórico e Relatórios por Turma.
+   - **Professor:** Ocorrências (apenas para alunos das suas turmas) e Histórico (apenas alunos das suas turmas).
+   - **Administrador:** Turmas, Alunos, Ocorrências, Medidas e Histórico.
+3. **Gestão de Turmas (`/turmas`):** crie novas turmas indicando nome, ano/classe, curso e professor responsável; pesquise, filtre por estado (Activas, Arquivadas, Todas), edite, arquive (preservando o histórico) ou elimine turmas sem alunos associados.
+4. **Gestão de Alunos (`/alunos`):** registe alunos (nome, número de processo único, data de nascimento e turma activa), pesquise por nome ou n.º de processo, filtre por turma e edite registos existentes.
+5. **Registo de Ocorrências e Testemunhas (`/ocorrencias`):** preencha os campos obrigatórios (`*`: data, local, tipo, descrição e pelo menos um aluno envolvido), opcionalmente indique hora e adicione uma ou mais pessoas com o papel **Testemunha** ou **Interveniente**, e clique em **Registar ocorrência**.
+6. **Medidas Aplicadas (`/medidas`):** seleccione uma ocorrência, escolha o aluno envolvido, descreva a medida, indique data e estado (**Aplicada**, **Em cumprimento** ou **Cumprida**). Na tabela inferior pode filtrar por aluno e actualizar directamente o estado de cada medida.
+7. **Histórico Individual do Aluno (`/historico`):** pesquise um aluno por nome/n.º de processo ou filtre por turma, seleccione o aluno para ver a sua ficha, cartões de resumo quantitativo e a cronologia completa de ocorrências, participantes e medidas (mais recente primeiro), com filtros locais e botão **Imprimir**.
+8. **Relatório de Ocorrências por Turma (`/relatorios` — Coordenador):** filtre opcionalmente por data inicial e data final para consultar o total de ocorrências distintas e o resumo agregado por turma.
+
+---
+
+## 19. Relatório de testes
+
+- **Compilação estática e *build* de produção:** `npm run build` (`tsc -b && vite build`) executado após todas as integrações com **0 erros** de TypeScript ou empacotamento.
+- **Testes funcionais ponta a ponta (local e Netlify + Supabase):**
+  - Autenticação por perfil e bloqueio de rotas não autorizadas (ex.: Professor redireccionado/bloqueado ao tentar aceder a `/turmas` ou `/medidas`).
+  - Criação, edição, pesquisa e arquivamento de turmas (`RF02`) e registo/pesquisa de alunos com validação de número de processo único (`RF03`).
+  - Registo de ocorrências com vários alunos e validação de política RLS por professor (`RF04`, `RF05`) e associação opcional de testemunhas/intervenientes sem duplicação (`RF06`).
+  - Registo e actualização de estado de medidas aplicadas (`RF07`), consulta do histórico ordenado cronologicamente incluindo alunos sem ocorrências (`RF08`), e geração de relatório agregado por turma (`RF12`).
+- **Auditoria de Usabilidade (10 Heurísticas de Nielsen) e Acessibilidade (WCAG 2.2):** realizada pela equipa e documentada integralmente em [`docs/auditoria-usabilidade-acessibilidade.md`](docs/auditoria-usabilidade-acessibilidade.md), incluindo medições reais de contraste (17,06:1 no texto principal, 7,58:1 no texto secundário e 6,70:1 nos botões primários), zoom a 200%, navegação por teclado (`Tab`/`Espaço`) com foco visível (`outline: 3px`) e verificação em computador e telemóvel.
+- **Melhorias aplicadas após a auditoria:** correcção da largura mínima do selector de estado das medidas em ecrãs móveis (`MedidasPage.tsx` / `index.css`), inclusão de marcação visual explícita `*` nos campos obrigatórios de `OcorrenciasPage.tsx`, e limpeza de texto residual na `DashboardPage.tsx`.
+
+---
+
+## 20. Links do projecto
 
 | Recurso | Ligação |
 |---|---|
 | Repositório GitHub | [github.com/Bellbelliones/catal](https://github.com/Bellbelliones/catal) |
-| GitHub Projects (Kanban) | [github.com/Bellbelliones/catal/projects](https://github.com/Bellbelliones/catal/projects) |
+| GitHub Projects (Kanban) | [github.com/users/Bellbelliones/projects/1](https://github.com/users/Bellbelliones/projects/1) |
 | Lista de issues | [github.com/Bellbelliones/catal/issues](https://github.com/Bellbelliones/catal/issues) |
-| Aplicação publicada | A disponibilizar após a hospedagem no Netlify |
+| Aplicação publicada (Netlify) | [https://catalco.netlify.app/](https://catalco.netlify.app/) |
+| Auditoria Usabilidade & WCAG 2.2 | [docs/auditoria-usabilidade-acessibilidade.md](docs/auditoria-usabilidade-acessibilidade.md) |
 | Etiqueta do MVP | `produto-minimo` |
 
 ---
 
-## 19. Estado do projecto e privacidade
+## 21. Estado do projecto e privacidade
 
-O projecto encontra-se **em desenvolvimento**. As funcionalidades serão implementadas progressivamente ao longo das Sprints, de acordo com o planeamento estabelecido pela equipa.
+O **Produto Mínimo Obrigatório (5 módulos, 8 requisitos funcionais e 7 issues)** e a melhoria pós-MVP **Relatório de Ocorrências por Turma (`RF12`)** encontram-se **concluídos, testados e publicados online** no Netlify com persistência em Supabase.
 
 | Tema | Regra |
 |---|---|
-| Dados em desenvolvimento e demonstração | Apenas **dados fictícios**, para preservar a privacidade dos intervenientes. |
-| Dados dos alunos | São sensíveis e só visíveis aos perfis autorizados. |
-| Acesso do Encarregado de Educação | Adiado; exige autenticação adicional e cuidados de privacidade (Lei 22/11). |
+| Dados em desenvolvimento e demonstração | Apenas **dados fictícios**, para preservar a privacidade dos intervenientes (Lei n.º 22/11). |
+| Dados dos alunos | São sensíveis e só visíveis aos perfis autorizados (controlo de rotas + políticas RLS). |
+| Acesso do Encarregado de Educação | Adiado; exige autenticação adicional e cuidados de privacidade (Lei n.º 22/11). |
 
 ---
 
-## 20. Contribuidores
+## 22. Contribuidores
 
 Obrigado a todos os que tornam a Caderneta possível.
 
@@ -565,7 +613,8 @@ Obrigado a todos os que tornam a Caderneta possível.
     <td align="center">
       <a href="https://github.com/Bellbelliones">
         <img src="https://github.com/Bellbelliones.png" width="90" alt="Bellbelliones"/><br/>
-        <sub><b>Bellbelliones</b></sub>
+        <sub><b>Bellbelliones</b></sub><br/>
+        <sub>Product Owner</sub>
       </a>
     </td>
     <td align="center">

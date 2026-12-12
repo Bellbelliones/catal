@@ -219,9 +219,6 @@ O Incremento tem como compromisso a Definição de Pronto, que estabelece formal
 
 Caso um item do Product Backlog não cumpra a Definição de Pronto no final da Sprint, não pode ser considerado parte de um incremento concluído, não pode ser liberado nem apresentado como concluído na Sprint Review. Em vez disso, retorna ao Product Backlog para consideração futura. (The Scrum Guide 2020, p. 13).
 
-<!-- Espaço reservado para Rodolfo Guzman (Product Owner) preencher a Actividade 4 -->
-*(A preencher na Actividade 4 — Rodolfo Guzman)*
-
 ## REGRAS DO QUADRO
 
 ### ACTIVIDADE 5 – PRÁTICAS DO KANBAN NO VOSSO QUADRO
@@ -338,6 +335,7 @@ Ahmad, M. O.; Markkula, J.; Oivo, M. (2013). *Kanban in Software Development: A 
 - **Retrospectiva da Sprint 2 (01/12/2026):** O desafio confirmou-se na prática — o quadro Kanban foi configurado com regras claras e limite WIP = 4, mas as *issues* da Actividade 10 não foram lançadas a tempo de medir o fluxo nesta sprint. **Acção adoptada para a Sprint 3:** lançar todas as *issues* logo no dia 02/12 antes de iniciar o código e exigir que cada Pull Request feche a respectiva *issue* (`Closes #n`) com movimentação diária no quadro.
 - **Retrospectiva da Sprint 3 (05/12/2026):** Evolução significativa — todas as 3 *issues* da sprint (`#12`, `#14` e `#15`) foram concluídas no quadro respeitando o limite WIP (máximo atingido = 2 de 4) e foi criado um guia visual para a equipa. Identificou-se apenas uma pequena confusão inicial entre o número do título e o número real da *issue* (`catal #14`) para `Closes #n`, bem como necessidade de reforçar `git checkout main && git pull` após cada Merge. **Acção adoptada para a Sprint 4:** confirmar sempre `catal #n` no cartão ao abrir PR e mover os cartões em tempo real ao longo das 4 *issues* da Sprint 4.
 - **Retrospectiva da Sprint 4 (09/12/2026):** Consolidação do uso do Kanban — as 4 *issues* da sprint (Issues #4, #5, #6 e #7) foram concluídas até 08/12 sem ultrapassar o limite WIP (máximo atingido = 3 de 4, débito = 4, idade final = 0), fechando os 5 módulos do Produto Mínimo. Persistem apenas dois pontos de disciplina: verificar sempre a *branch* activa antes de fazer *commit* (evitando *commits* directos na `main`) e incluir `Closes #n` em todos os Pull Requests para dispensar ligações manuais. **Acção adoptada para a Sprint 5:** criar as *issues* operacionais da Sprint 5 e ordenar as 5 *issues* pós-MVP na vista «Lista do produto», garantindo `Closes #n` e revisão cruzada em todos os PRs finais.
+- **Retrospectiva da Sprint 5 (12/12/2026):** Fecho positivo do projecto — a equipa concluiu todos os 5 módulos do Produto Mínimo, entregou ainda o módulo extra pós-MVP de Relatórios por Turma (`RF12`, PR #46), publicou a aplicação online no Netlify (`https://catalco.netlify.app/`) com persistência real no Supabase e executou uma auditoria formal de usabilidade (Nielsen) e acessibilidade (WCAG 2.2) cujas principais recomendações foram corrigidas antes da entrega. O desafio inicial de inexperiência com Kanban (Ahmad, Markkula e Oivo, 2013) foi progressivamente superado da Sprint 2 até à Sprint 5 através do limite WIP = 4, das revisões cruzadas em mais de 45 Pull Requests e da visualização contínua no GitHub Projects.
 
 ## COMO COMBINAMOS O SCRUM E O KANBAN
 

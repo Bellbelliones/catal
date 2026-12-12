@@ -8,7 +8,7 @@ export const PERFIL_LABELS: Record<PerfilUtilizador, string> = {
 
 export const PERFIL_DESCRICAO: Record<PerfilUtilizador, string> = {
   coordenador:
-    'Acesso completo: gerir turmas e alunos, registar ocorrências e testemunhas, aplicar medidas e consultar históricos.',
+    'Acesso completo: gerir turmas e alunos, registar ocorrências e testemunhas, aplicar medidas, consultar históricos e gerar relatórios por turma.',
   professor:
     'Acesso limitado às suas turmas: registar ocorrências e consultar o histórico dos seus alunos.',
   administrador:
