@@ -36,13 +36,13 @@ const modulos = [
   {
     id: 'M6 · Issue #11',
     titulo: 'Relatório de Ocorrências',
-    descricao: 'Consultar todas as ocorrências e medidas individuais ordenadas por data.',
+    descricao: 'Consultar o resumo quantitativo de ocorrências por turma e por período.',
     to: '/relatorios',
   },
 ];
 
 export function DashboardPage() {
-  const { user, authMode } = useAuth();
+  const { user } = useAuth();
 
   if (!user) {
     return null;
@@ -59,10 +59,9 @@ export function DashboardPage() {
         </h1>
         <p className="muted" style={{ marginTop: 0 }}>
           {PERFIL_DESCRICAO[user.perfil]}
-        </p>npm run dev -- --host 0.0.0.0
+        </p>
         <p style={{ marginBottom: 0, fontSize: '0.9rem' }}>
-          <strong>E-mail:</strong> {user.email} &middot; <strong>Modo de autenticação:</strong>{' '}
-          {authMode === 'supabase' ? 'Supabase Auth' : 'Demonstração local offline'}
+          <strong>E-mail:</strong> {user.email}
         </p>
       </div>
 

@@ -388,6 +388,10 @@ textarea:focus-visible {
   color: var(--text-muted);
 }
 
+.medida-estado-select {
+  min-width: 10.5rem;
+}
+
 /* Navegação adaptável */
 @media (max-width: 600px) {
   .topbar {

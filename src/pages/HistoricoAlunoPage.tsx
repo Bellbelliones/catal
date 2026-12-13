@@ -245,8 +245,7 @@ export function HistoricoAlunoPage() {
       <section className="card historico-header-card" aria-labelledby="historico-title">
         <div className="historico-header-top">
           <div>
-            <span className="badge">Módulo 5 &middot; RF08</span>
-            <h1 id="historico-title" style={{ margin: '0.5rem 0 0.25rem' }}>
+            <h1 id="historico-title" style={{ margin: '0 0 0.25rem' }}>
               Histórico Individual do Aluno
             </h1>
             <p className="muted" style={{ margin: 0 }}>
@@ -311,7 +310,7 @@ export function HistoricoAlunoPage() {
                 <input
                   id="historico-pesquisa"
                   type="search"
-                  placeholder="Ex.: Aluno Fictício ou 2026-001"
+                  placeholder="Ex.: Nome do aluno ou ALU-2026-001"
                   value={termoInput}
                   onChange={(e) => setTermoInput(e.target.value)}
                 />

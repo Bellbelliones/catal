@@ -353,7 +353,7 @@ export function MedidasPage() {
                     <td>{dataApresentacao(medida.data)}</td>
                     <td>
                       <select
-                        className="form-input"
+                        className="form-input medida-estado-select"
                         aria-label={`Estado da medida de ${medida.aluno_nome}`}
                         value={medida.estado}
                         onChange={(event) => {
