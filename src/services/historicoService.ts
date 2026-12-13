@@ -1,3 +1,4 @@
+
 import { supabase } from '../lib/supabase';
 import {
   consultarAluno,
@@ -20,7 +21,7 @@ export interface MedidaHistorico {
 
 export interface ParticipanteHistorico {
   id: number;
-  utilizador_id: string;
+  utilizador_id: string | null;
   nome: string;
   perfil: string | null;
   papel: PapelParticipante;
@@ -88,7 +89,8 @@ interface OcorrenciaRow {
 interface ParticipanteRow {
   id: number;
   ocorrencia_id: number;
-  utilizador_id: string;
+  utilizador_id: string | null;
+  nome: string;
   papel: PapelParticipante;
 }
 
@@ -104,6 +106,7 @@ function obterSupabase() {
       'Supabase não está configurado. Verifique as credenciais no ficheiro .env.',
     );
   }
+
   return supabase;
 }
 
@@ -118,25 +121,32 @@ function criarResumoVazio(): ResumoHistorico {
 }
 
 /**
- * Compara duas ocorrências para apresentar sempre da mais recente para a mais antiga
- * (data DESC, hora DESC e data/hora de criação DESC).
+ * Compara duas ocorrências para apresentar sempre da mais recente
+ * para a mais antiga (data DESC, hora DESC e criação DESC).
  */
-function compararOcorrenciasDesc(a: OcorrenciaHistorico, b: OcorrenciaHistorico): number {
+function compararOcorrenciasDesc(
+  a: OcorrenciaHistorico,
+  b: OcorrenciaHistorico,
+): number {
   if (a.data !== b.data) {
     return b.data.localeCompare(a.data);
   }
+
   const horaA = a.hora ?? '00:00:00';
   const horaB = b.hora ?? '00:00:00';
+
   if (horaA !== horaB) {
     return horaB.localeCompare(horaA);
   }
+
   return b.criada_em.localeCompare(a.criada_em);
 }
 
 /**
- * Lista alunos (com pesquisa por nome ou nº de processo e filtro opcional por turma),
- * acompanhados dos dados da respectiva turma, para selecção no módulo de Histórico (RF08).
- * Respeita automaticamente as políticas RLS (Professor vê apenas alunos das suas turmas).
+ * Lista alunos com pesquisa por nome ou número de processo
+ * e filtro opcional por turma.
+ *
+ * Respeita automaticamente as políticas RLS.
  */
 export async function listarAlunosParaHistorico(
   termo = '',
@@ -152,7 +162,9 @@ export async function listarAlunosParaHistorico(
       ? alunosBase.filter((aluno) => aluno.turma_id === turmaId)
       : alunosBase;
 
-  const turmasPorId = new Map<number, TurmaRow>(turmas.map((t) => [t.id, t]));
+  const turmasPorId = new Map<number, TurmaRow>(
+    turmas.map((t) => [t.id, t]),
+  );
 
   return {
     turmas,
@@ -166,9 +178,10 @@ export async function listarAlunosParaHistorico(
 /**
  * Consulta o histórico individual completo de um aluno (RF08):
  * - dados do aluno e da sua turma;
- * - todas as ocorrências em que esteve envolvido (mais recente primeiro);
- * - testemunhas/intervenientes e outros alunos presentes em cada ocorrência;
- * - medidas aplicadas ao aluno em cada ocorrência e resumo por estado.
+ * - todas as ocorrências em que esteve envolvido;
+ * - testemunhas e intervenientes com ou sem conta;
+ * - outros alunos envolvidos em cada ocorrência;
+ * - medidas aplicadas e resumo por estado.
  */
 export async function consultarHistoricoAluno(
   alunoId: number,
@@ -179,7 +192,7 @@ export async function consultarHistoricoAluno(
 
   const client = obterSupabase();
 
-  // 1. Consultar aluno e a respectiva turma.
+  // 1. Consultar aluno e respectiva turma.
   const aluno = await consultarAluno(alunoId);
 
   const [turmaResult, ligacoesResult] = await Promise.all([
@@ -188,6 +201,7 @@ export async function consultarHistoricoAluno(
       .select('id, nome, ano_classe, curso, arquivada, professor_id')
       .eq('id', aluno.turma_id)
       .maybeSingle(),
+
     client
       .from('aluno_ocorrencia')
       .select('id, aluno_id, ocorrencia_id')
@@ -195,7 +209,9 @@ export async function consultarHistoricoAluno(
   ]);
 
   if (turmaResult.error) {
-    throw new Error(`Não foi possível carregar a turma do aluno: ${turmaResult.error.message}`);
+    throw new Error(
+      `Não foi possível carregar a turma do aluno: ${turmaResult.error.message}`,
+    );
   }
 
   if (ligacoesResult.error) {
@@ -205,7 +221,9 @@ export async function consultarHistoricoAluno(
   }
 
   const turma = (turmaResult.data ?? null) as TurmaRow | null;
-  const ligacoesAluno = (ligacoesResult.data ?? []) as AlunoOcorrenciaRow[];
+
+  const ligacoesAluno = (ligacoesResult.data ??
+    []) as AlunoOcorrenciaRow[];
 
   if (ligacoesAluno.length === 0) {
     return {
@@ -217,26 +235,43 @@ export async function consultarHistoricoAluno(
   }
 
   const alunoOcorrenciaIds = ligacoesAluno.map((l) => l.id);
-  const ocorrenciaIds = [...new Set(ligacoesAluno.map((l) => l.ocorrencia_id))];
+
+  const ocorrenciaIds = [
+    ...new Set(ligacoesAluno.map((l) => l.ocorrencia_id)),
+  ];
+
   const ligacaoPorOcorrencia = new Map<number, number>(
     ligacoesAluno.map((l) => [l.ocorrencia_id, l.id]),
   );
 
-  // 2. Consultar ocorrências, medidas deste aluno, participantes e demais alunos envolvidos.
-  const [ocorrenciasRes, medidasRes, participantesRes, todasLigacoesRes] = await Promise.all([
+  // 2. Consultar ocorrências, medidas, participantes e outros alunos.
+  const [
+    ocorrenciasRes,
+    medidasRes,
+    participantesRes,
+    todasLigacoesRes,
+  ] = await Promise.all([
     client
       .from('ocorrencia')
-      .select('id, data, hora, local, tipo, descricao, registada_por, criada_em')
+      .select(
+        'id, data, hora, local, tipo, descricao, registada_por, criada_em',
+      )
       .in('id', ocorrenciaIds),
+
     client
       .from('medida')
       .select('id, aluno_ocorrencia_id, descricao, data, estado')
       .in('aluno_ocorrencia_id', alunoOcorrenciaIds)
       .order('data', { ascending: false }),
+
+    // IMPORTANTE:
+    // Agora também consultamos nome.
+    // utilizador_id pode ser NULL para pessoas externas.
     client
       .from('participante')
-      .select('id, ocorrencia_id, utilizador_id, papel')
+      .select('id, ocorrencia_id, utilizador_id, nome, papel')
       .in('ocorrencia_id', ocorrenciaIds),
+
     client
       .from('aluno_ocorrencia')
       .select('id, aluno_id, ocorrencia_id')
@@ -245,89 +280,167 @@ export async function consultarHistoricoAluno(
   ]);
 
   if (ocorrenciasRes.error) {
-    throw new Error(`Não foi possível carregar as ocorrências: ${ocorrenciasRes.error.message}`);
+    throw new Error(
+      `Não foi possível carregar as ocorrências: ${ocorrenciasRes.error.message}`,
+    );
   }
+
   if (medidasRes.error) {
-    throw new Error(`Não foi possível carregar as medidas: ${medidasRes.error.message}`);
+    throw new Error(
+      `Não foi possível carregar as medidas: ${medidasRes.error.message}`,
+    );
   }
+
   if (participantesRes.error) {
     throw new Error(
       `Não foi possível carregar testemunhas e intervenientes: ${participantesRes.error.message}`,
     );
   }
 
-  const ocorrenciasRaw = (ocorrenciasRes.data ?? []) as OcorrenciaRow[];
-  const medidasRaw = (medidasRes.data ?? []) as MedidaHistorico[];
-  const participantesRaw = (participantesRes.data ?? []) as ParticipanteRow[];
-  const outrasLigacoesRaw = (todasLigacoesRes.data ?? []) as AlunoOcorrenciaRow[];
+  if (todasLigacoesRes.error) {
+    throw new Error(
+      `Não foi possível consultar os outros alunos envolvidos: ${todasLigacoesRes.error.message}`,
+    );
+  }
 
-  // 3. Resolver nomes de utilizadores (autor + participantes) e outros alunos envolvidos.
-  //    Falhas por restrição RLS de perfil Professor são tratadas graciosamente.
+  const ocorrenciasRaw = (ocorrenciasRes.data ??
+    []) as OcorrenciaRow[];
+
+  const medidasRaw = (medidasRes.data ??
+    []) as MedidaHistorico[];
+
+  const participantesRaw = (participantesRes.data ??
+    []) as ParticipanteRow[];
+
+  const outrasLigacoesRaw = (todasLigacoesRes.data ??
+    []) as AlunoOcorrenciaRow[];
+
+  // 3. Obter IDs dos utilizadores que precisamos de consultar.
+  // Participantes externos têm utilizador_id NULL e não entram nesta consulta.
   const utilizadorIds = [
-    ...new Set([
-      ...ocorrenciasRaw.map((o) => o.registada_por),
-      ...participantesRaw.map((p) => p.utilizador_id),
-    ]),
+    ...new Set(
+      [
+        ...ocorrenciasRaw.map((o) => o.registada_por),
+        ...participantesRaw.map((p) => p.utilizador_id),
+      ].filter((id): id is string => typeof id === 'string' && id.length > 0),
+    ),
   ];
 
-  const outrosAlunoIds = [...new Set(outrasLigacoesRaw.map((l) => l.aluno_id))];
+  const outrosAlunoIds = [
+    ...new Set(outrasLigacoesRaw.map((l) => l.aluno_id)),
+  ];
 
   const [utilizadoresRes, outrosAlunosRes] = await Promise.all([
     utilizadorIds.length > 0
-      ? client.from('utilizador').select('id, nome, perfil').in('id', utilizadorIds)
-      : Promise.resolve({ data: [] as UtilizadorBasicoRow[], error: null }),
+      ? client
+          .from('utilizador')
+          .select('id, nome, perfil')
+          .in('id', utilizadorIds)
+      : Promise.resolve({
+          data: [] as UtilizadorBasicoRow[],
+          error: null,
+        }),
+
     outrosAlunoIds.length > 0
-      ? client.from('aluno').select('id, nome, numero_processo').in('id', outrosAlunoIds)
-      : Promise.resolve({ data: [] as OutroAlunoEnvolvido[], error: null }),
+      ? client
+          .from('aluno')
+          .select('id, nome, numero_processo')
+          .in('id', outrosAlunoIds)
+      : Promise.resolve({
+          data: [] as OutroAlunoEnvolvido[],
+          error: null,
+        }),
   ]);
 
+  // Se a consulta de utilizadores não estiver disponível por causa
+  // das permissões, continuamos a usar o nome guardado em participante.
   const utilizadoresPorId = new Map<string, UtilizadorBasicoRow>(
-    ((utilizadoresRes.data ?? []) as UtilizadorBasicoRow[]).map((u) => [u.id, u]),
+    ((utilizadoresRes.data ?? []) as UtilizadorBasicoRow[]).map((u) => [
+      u.id,
+      u,
+    ]),
   );
 
   const outrosAlunosPorId = new Map<number, OutroAlunoEnvolvido>(
-    ((outrosAlunosRes.data ?? []) as OutroAlunoEnvolvido[]).map((a) => [a.id, a]),
+    ((outrosAlunosRes.data ?? []) as OutroAlunoEnvolvido[]).map((a) => [
+      a.id,
+      a,
+    ]),
   );
 
-  // 4. Agrupar medidas, participantes e outros alunos por ocorrência.
+  // 4. Agrupar medidas por associação aluno-ocorrência.
   const medidasPorLigacao = new Map<number, MedidaHistorico[]>();
+
   for (const medida of medidasRaw) {
-    const lista = medidasPorLigacao.get(medida.aluno_ocorrencia_id) ?? [];
+    const lista =
+      medidasPorLigacao.get(medida.aluno_ocorrencia_id) ?? [];
+
     lista.push(medida);
     medidasPorLigacao.set(medida.aluno_ocorrencia_id, lista);
   }
 
-  const participantesPorOcorrencia = new Map<number, ParticipanteHistorico[]>();
+  // 5. Agrupar participantes por ocorrência.
+  const participantesPorOcorrencia = new Map<
+    number,
+    ParticipanteHistorico[]
+  >();
+
   for (const part of participantesRaw) {
-    const utilizador = utilizadoresPorId.get(part.utilizador_id);
-    const lista = participantesPorOcorrencia.get(part.ocorrencia_id) ?? [];
+    const utilizador = part.utilizador_id
+      ? utilizadoresPorId.get(part.utilizador_id)
+      : undefined;
+
+    const lista =
+      participantesPorOcorrencia.get(part.ocorrencia_id) ?? [];
+
     lista.push({
       id: part.id,
       utilizador_id: part.utilizador_id,
-      nome: utilizador?.nome ?? 'Utilizador registado',
+
+      // O nome vem directamente da tabela participante.
+      // Assim funciona com pessoas com conta e sem conta.
+      nome: part.nome || utilizador?.nome || 'Nome não disponível',
+
       perfil: utilizador?.perfil ?? null,
       papel: part.papel,
     });
+
     participantesPorOcorrencia.set(part.ocorrencia_id, lista);
   }
 
-  const outrosAlunosPorOcorrencia = new Map<number, OutroAlunoEnvolvido[]>();
+  // 6. Agrupar outros alunos por ocorrência.
+  const outrosAlunosPorOcorrencia = new Map<
+    number,
+    OutroAlunoEnvolvido[]
+  >();
+
   for (const ligacao of outrasLigacoesRaw) {
     const outro = outrosAlunosPorId.get(ligacao.aluno_id);
+
     if (!outro) continue;
-    const lista = outrosAlunosPorOcorrencia.get(ligacao.ocorrencia_id) ?? [];
+
+    const lista =
+      outrosAlunosPorOcorrencia.get(ligacao.ocorrencia_id) ?? [];
+
     if (!lista.some((item) => item.id === outro.id)) {
       lista.push(outro);
     }
+
     outrosAlunosPorOcorrencia.set(ligacao.ocorrencia_id, lista);
   }
 
-  // 5. Montar lista ordenada (mais recente primeiro) e calcular resumo.
+  // 7. Montar lista de ocorrências.
   const ocorrencias: OcorrenciaHistorico[] = ocorrenciasRaw
     .map((ocorrencia) => {
-      const alunoOcorrenciaId = ligacaoPorOcorrencia.get(ocorrencia.id) ?? 0;
-      const autor = utilizadoresPorId.get(ocorrencia.registada_por);
-      const medidas = medidasPorLigacao.get(alunoOcorrenciaId) ?? [];
+      const alunoOcorrenciaId =
+        ligacaoPorOcorrencia.get(ocorrencia.id) ?? 0;
+
+      const autor = utilizadoresPorId.get(
+        ocorrencia.registada_por,
+      );
+
+      const medidas =
+        medidasPorLigacao.get(alunoOcorrenciaId) ?? [];
 
       return {
         id: ocorrencia.id,
@@ -338,21 +451,37 @@ export async function consultarHistoricoAluno(
         tipo: ocorrencia.tipo,
         descricao: ocorrencia.descricao,
         registada_por: ocorrencia.registada_por,
-        registada_por_nome: autor?.nome ?? 'Coordenador / Docente',
+        registada_por_nome:
+          autor?.nome ?? 'Coordenador / Docente',
         criada_em: ocorrencia.criada_em,
-        outros_alunos: outrosAlunosPorOcorrencia.get(ocorrencia.id) ?? [],
-        participantes: participantesPorOcorrencia.get(ocorrencia.id) ?? [],
+
+        outros_alunos:
+          outrosAlunosPorOcorrencia.get(ocorrencia.id) ?? [],
+
+        participantes:
+          participantesPorOcorrencia.get(ocorrencia.id) ?? [],
+
         medidas,
       };
     })
     .sort(compararOcorrenciasDesc);
 
+  // 8. Calcular resumo do histórico.
   const resumo: ResumoHistorico = {
     total_ocorrencias: ocorrencias.length,
     total_medidas: medidasRaw.length,
-    medidas_aplicadas: medidasRaw.filter((m) => m.estado === 'aplicada').length,
-    medidas_em_cumprimento: medidasRaw.filter((m) => m.estado === 'em cumprimento').length,
-    medidas_cumpridas: medidasRaw.filter((m) => m.estado === 'cumprida').length,
+
+    medidas_aplicadas: medidasRaw.filter(
+      (m) => m.estado === 'aplicada',
+    ).length,
+
+    medidas_em_cumprimento: medidasRaw.filter(
+      (m) => m.estado === 'em cumprimento',
+    ).length,
+
+    medidas_cumpridas: medidasRaw.filter(
+      (m) => m.estado === 'cumprida',
+    ).length,
   };
 
   return {
@@ -362,3 +491,4 @@ export async function consultarHistoricoAluno(
     ocorrencias,
   };
 }
+
