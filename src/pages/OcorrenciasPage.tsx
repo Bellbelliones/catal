@@ -103,9 +103,18 @@ export function OcorrenciasPage() {
       try {
         setErro('');
 
+        // Verificar se o cliente Supabase está configurado.
+        const clienteSupabase = supabase;
+
+        if (!clienteSupabase) {
+          throw new Error(
+            'O Supabase não está configurado. Verifique as variáveis de ambiente.',
+          );
+        }
+
         // Consultar o perfil autenticado
         const { data: perfilActual, error: erroPerfil } =
-          await supabase.rpc('perfil_actual');
+          await clienteSupabase.rpc('perfil_actual');
 
         if (erroPerfil) {
           throw new Error(
@@ -641,4 +650,3 @@ export function OcorrenciasPage() {
     </section>
   );
 }
-
