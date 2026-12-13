@@ -1,110 +1,278 @@
+
 import { useEffect, useState } from 'react';
-import { listarAlunos, type AlunoRow } from '../services/alunosService';
-import { listarProfessores, type ProfessorRow } from '../services/turmasService';
+import { useAuth } from '../context/AuthContext';
+import { supabase } from '../lib/supabase';
+
+import {
+  listarAlunos,
+  type AlunoRow,
+} from '../services/alunosService';
+
+import {
+  listarProfessores,
+  type ProfessorRow,
+} from '../services/turmasService';
+
 import {
   criarOcorrencia,
   type PapelParticipante,
   type ParticipanteOcorrenciaInput,
 } from '../services/ocorrenciasService';
 
+type TipoParticipante = 'utilizador' | 'externo';
+
+type PerfilUtilizador =
+  | 'coordenador'
+  | 'professor'
+  | 'administrador';
+
 export function OcorrenciasPage() {
+  const { user } = useAuth();
+
+  // Perfil do utilizador autenticado
+  const [perfil, setPerfil] = useState<PerfilUtilizador | null>(null);
+
+  const podeGerirParticipantes =
+    perfil === 'coordenador' || perfil === 'administrador';
+
+  // Dados principais da ocorrência
   const [data, setData] = useState('');
   const [hora, setHora] = useState('');
   const [local, setLocal] = useState('');
   const [tipo, setTipo] = useState('');
   const [descricao, setDescricao] = useState('');
 
+  // Alunos
   const [alunos, setAlunos] = useState<AlunoRow[]>([]);
   const [alunosSelecionados, setAlunosSelecionados] = useState<number[]>([]);
 
+  // Participantes com conta
   const [professores, setProfessores] = useState<ProfessorRow[]>([]);
   const [professorSelecionado, setProfessorSelecionado] = useState('');
+
+  // Participantes externos, sem conta
+  const [nomeParticipanteExterno, setNomeParticipanteExterno] = useState('');
+
+  // Tipo e papel do participante
+  const [tipoParticipante, setTipoParticipante] =
+    useState<TipoParticipante>('utilizador');
+
   const [papelSelecionado, setPapelSelecionado] =
     useState<PapelParticipante>('testemunha');
 
+  // Lista de participantes escolhidos
   const [participantesSelecionados, setParticipantesSelecionados] =
     useState<ParticipanteOcorrenciaInput[]>([]);
 
+  // Estados da página
   const [carregandoDados, setCarregandoDados] = useState(true);
   const [aRegistar, setARegistar] = useState(false);
   const [mensagem, setMensagem] = useState('');
   const [erro, setErro] = useState('');
 
+  // Normaliza nomes para ajudar a detectar participantes repetidos.
+  function normalizarNome(nome: string): string {
+    return nome
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLocaleLowerCase();
+  }
+
+  // Cria uma identificação única para cada participante.
+  function obterChaveParticipante(
+    participante: ParticipanteOcorrenciaInput,
+  ): string {
+    if (participante.utilizador_id) {
+      return `user:${participante.utilizador_id.toLowerCase()}:${participante.papel}`;
+    }
+
+    return `external:${normalizarNome(participante.nome ?? '')}:${participante.papel}`;
+  }
+
+  // Carrega os dados necessários e identifica o perfil do utilizador.
   useEffect(() => {
+    if (!user) {
+      setCarregandoDados(false);
+      return;
+    }
+
+    let activo = true;
+
     async function carregarDados() {
       try {
         setErro('');
 
-        const [listaAlunos, listaProfessores] = await Promise.all([
-          listarAlunos(),
-          listarProfessores(),
-        ]);
+        // Consultar o perfil autenticado
+        const { data: perfilActual, error: erroPerfil } =
+          await supabase.rpc('perfil_actual');
+
+        if (erroPerfil) {
+          throw new Error(
+            'Não foi possível identificar o perfil do utilizador.',
+          );
+        }
+
+        if (
+          perfilActual !== 'coordenador' &&
+          perfilActual !== 'professor' &&
+          perfilActual !== 'administrador'
+        ) {
+          throw new Error(
+            'O teu perfil não tem autorização para registar ocorrências.',
+          );
+        }
+
+        if (!activo) return;
+
+        setPerfil(perfilActual);
+
+        // Carregar os alunos disponíveis
+        const listaAlunos = await listarAlunos();
+
+        if (!activo) return;
 
         setAlunos(listaAlunos);
-        setProfessores(listaProfessores);
+
+        // Apenas Coordenador e Administrador carregam os participantes.
+        if (
+          perfilActual === 'coordenador' ||
+          perfilActual === 'administrador'
+        ) {
+          const listaProfessores = await listarProfessores();
+
+          if (!activo) return;
+
+          setProfessores(listaProfessores);
+        }
       } catch (error) {
+        if (!activo) return;
+
         setErro(
           error instanceof Error
             ? error.message
-            : 'Não foi possível carregar os dados.'
+            : 'Não foi possível carregar os dados.',
         );
       } finally {
-        setCarregandoDados(false);
+        if (activo) {
+          setCarregandoDados(false);
+        }
       }
     }
 
     void carregarDados();
-  }, []);
 
+    return () => {
+      activo = false;
+    };
+  }, [user]);
+
+  // Adiciona uma testemunha ou interveniente à lista.
   function adicionarParticipante() {
     setErro('');
     setMensagem('');
 
-    if (!professorSelecionado) {
-      setErro('Seleccione um professor.');
+    // Protecção adicional no frontend.
+    if (!podeGerirParticipantes) {
+      setErro('Não tens autorização para adicionar participantes.');
       return;
     }
 
-    const professor = professores.find(
-      (item) => item.id === professorSelecionado
-    );
-
-    if (!professor) {
-      setErro('O professor seleccionado não foi encontrado.');
+    if (carregandoDados) {
+      setErro('Aguarde enquanto os dados são carregados.');
       return;
     }
+
+    let novoParticipante: ParticipanteOcorrenciaInput;
+
+    // PARTICIPANTE COM CONTA NO SISTEMA
+    if (tipoParticipante === 'utilizador') {
+      if (!professorSelecionado) {
+        setErro('Seleccione um professor.');
+        return;
+      }
+
+      const professor = professores.find(
+        (item) => item.id === professorSelecionado,
+      );
+
+      if (!professor) {
+        setErro('O professor seleccionado não foi encontrado.');
+        return;
+      }
+
+      novoParticipante = {
+        utilizador_id: professor.id,
+        nome: professor.nome,
+        papel: papelSelecionado,
+      };
+    } else {
+      // PARTICIPANTE EXTERNO, SEM CONTA
+      const nome = nomeParticipanteExterno.trim();
+
+      if (!nome) {
+        setErro('Introduza o nome da pessoa.');
+        return;
+      }
+
+      novoParticipante = {
+        utilizador_id: null,
+        nome,
+        papel: papelSelecionado,
+      };
+    }
+
+    // Impede a repetição da mesma pessoa com o mesmo papel.
+    const novaChave = obterChaveParticipante(novoParticipante);
 
     const jaAdicionado = participantesSelecionados.some(
-      (participante) => participante.utilizador_id === professor.id
+      (participante) =>
+        obterChaveParticipante(participante) === novaChave,
     );
 
     if (jaAdicionado) {
-      setErro('Este professor já foi adicionado à ocorrência.');
+      setErro(
+        'Esta pessoa já foi adicionada à ocorrência com esse papel.',
+      );
       return;
     }
-
-    const novoParticipante: ParticipanteOcorrenciaInput = {
-      utilizador_id: professor.id,
-      nome: professor.nome,
-      papel: papelSelecionado,
-    };
 
     setParticipantesSelecionados((atuais) => [
       ...atuais,
       novoParticipante,
     ]);
 
+    // Limpa os campos depois da adição.
     setProfessorSelecionado('');
+    setNomeParticipanteExterno('');
   }
 
-  function removerParticipante(utilizadorId: string | null | undefined) {
+  // Remove um participante da lista.
+  function removerParticipante(
+    participanteRemover: ParticipanteOcorrenciaInput,
+  ) {
+    if (!podeGerirParticipantes) return;
+
+    const chaveRemover = obterChaveParticipante(participanteRemover);
+
     setParticipantesSelecionados((atuais) =>
       atuais.filter(
-        (participante) => participante.utilizador_id !== utilizadorId
-      )
+        (participante) =>
+          obterChaveParticipante(participante) !== chaveRemover,
+      ),
     );
   }
 
+  // Selecciona ou desmarca um aluno.
+  function alternarAluno(alunoId: number, selecionado: boolean) {
+    setAlunosSelecionados((atuais) =>
+      selecionado
+        ? [...atuais, alunoId]
+        : atuais.filter((id) => id !== alunoId),
+    );
+  }
+
+  // Regista a ocorrência.
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -126,25 +294,37 @@ export function OcorrenciasPage() {
         tipo,
         descricao,
         aluno_ids: alunosSelecionados,
-        participantes: participantesSelecionados,
+
+        // Professor não envia participantes.
+        participantes: podeGerirParticipantes
+          ? participantesSelecionados
+          : [],
       });
 
-      setMensagem(`Ocorrência registada com sucesso. Número: ${id}`);
+      setMensagem(
+        `Ocorrência registada com sucesso. Número: ${id}`,
+      );
 
+      // Limpa o formulário depois do registo bem-sucedido.
       setData('');
       setHora('');
       setLocal('');
       setTipo('');
       setDescricao('');
+
       setAlunosSelecionados([]);
       setParticipantesSelecionados([]);
+
       setProfessorSelecionado('');
+      setNomeParticipanteExterno('');
+
+      setTipoParticipante('utilizador');
       setPapelSelecionado('testemunha');
     } catch (error) {
       setErro(
         error instanceof Error
           ? error.message
-          : 'Não foi possível registar a ocorrência.'
+          : 'Não foi possível registar a ocorrência.',
       );
     } finally {
       setARegistar(false);
@@ -164,10 +344,12 @@ export function OcorrenciasPage() {
       </p>
 
       <form className="ocorrencias-form" onSubmit={handleSubmit}>
+        {/* DATA */}
         <div className="form-group">
           <label htmlFor="data">
             Data <span aria-hidden="true">*</span>
           </label>
+
           <input
             id="data"
             type="date"
@@ -177,8 +359,10 @@ export function OcorrenciasPage() {
           />
         </div>
 
+        {/* HORA */}
         <div className="form-group">
           <label htmlFor="hora">Hora (opcional)</label>
+
           <input
             id="hora"
             type="time"
@@ -187,10 +371,12 @@ export function OcorrenciasPage() {
           />
         </div>
 
+        {/* LOCAL */}
         <div className="form-group">
           <label htmlFor="local">
             Local <span aria-hidden="true">*</span>
           </label>
+
           <input
             id="local"
             type="text"
@@ -201,10 +387,12 @@ export function OcorrenciasPage() {
           />
         </div>
 
+        {/* TIPO */}
         <div className="form-group">
           <label htmlFor="tipo">
             Tipo de ocorrência <span aria-hidden="true">*</span>
           </label>
+
           <select
             id="tipo"
             value={tipo}
@@ -219,10 +407,12 @@ export function OcorrenciasPage() {
           </select>
         </div>
 
+        {/* DESCRIÇÃO */}
         <div className="form-group">
           <label htmlFor="descricao">
             Descrição <span aria-hidden="true">*</span>
           </label>
+
           <textarea
             id="descricao"
             value={descricao}
@@ -233,6 +423,7 @@ export function OcorrenciasPage() {
           />
         </div>
 
+        {/* ALUNOS ENVOLVIDOS */}
         <fieldset>
           <legend>
             Alunos envolvidos <span aria-hidden="true">*</span>
@@ -248,115 +439,201 @@ export function OcorrenciasPage() {
                 <input
                   type="checkbox"
                   checked={alunosSelecionados.includes(aluno.id)}
-                  onChange={(e) => {
-                    setAlunosSelecionados((atuais) =>
-                      e.target.checked
-                        ? [...atuais, aluno.id]
-                        : atuais.filter((id) => id !== aluno.id)
-                    );
-                  }}
+                  onChange={(e) =>
+                    alternarAluno(aluno.id, e.target.checked)
+                  }
                 />
+
                 {aluno.nome}
               </label>
             ))
           )}
         </fieldset>
 
-        <fieldset>
-          <legend>Testemunhas e intervenientes</legend>
+        {/* TESTEMUNHAS E INTERVENIENTES */}
+        {podeGerirParticipantes && (
+          <fieldset>
+            <legend>Testemunhas e intervenientes</legend>
 
-          <p className="muted">
-            Esta secção é opcional. Pode adicionar várias pessoas ou
-            registar a ocorrência sem testemunhas.
-          </p>
+            <p className="muted">
+              Esta secção é opcional. Pode adicionar várias pessoas,
+              incluindo pessoas que não possuem conta no sistema.
+            </p>
 
-          <div className="form-group">
-            <label htmlFor="professor">Professor</label>
-            <select
-              id="professor"
-              value={professorSelecionado}
-              onChange={(e) => setProfessorSelecionado(e.target.value)}
+            {/* TIPO DE PARTICIPANTE */}
+            <div className="form-group">
+              <label htmlFor="tipoParticipante">
+                Tipo de pessoa
+              </label>
+
+              <select
+                id="tipoParticipante"
+                value={tipoParticipante}
+                onChange={(e) => {
+                  setTipoParticipante(
+                    e.target.value as TipoParticipante,
+                  );
+
+                  setProfessorSelecionado('');
+                  setNomeParticipanteExterno('');
+                  setErro('');
+                }}
+                disabled={carregandoDados}
+              >
+                <option value="utilizador">
+                  Professor registado no sistema
+                </option>
+
+                <option value="externo">
+                  Pessoa sem conta no sistema
+                </option>
+              </select>
+            </div>
+
+            {/* PROFESSOR COM CONTA */}
+            {tipoParticipante === 'utilizador' && (
+              <div className="form-group">
+                <label htmlFor="professor">
+                  Professor
+                </label>
+
+                <select
+                  id="professor"
+                  value={professorSelecionado}
+                  onChange={(e) =>
+                    setProfessorSelecionado(e.target.value)
+                  }
+                  disabled={carregandoDados}
+                >
+                  <option value="">
+                    Seleccione um professor
+                  </option>
+
+                  {professores.map((professor) => (
+                    <option
+                      key={professor.id}
+                      value={professor.id}
+                    >
+                      {professor.nome}
+                    </option>
+                  ))}
+                </select>
+
+                {professores.length === 0 && !carregandoDados && (
+                  <p className="muted">
+                    Não existem professores disponíveis para seleccionar.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* PESSOA EXTERNA */}
+            {tipoParticipante === 'externo' && (
+              <div className="form-group">
+                <label htmlFor="nomeParticipanteExterno">
+                  Nome da pessoa
+                </label>
+
+                <input
+                  id="nomeParticipanteExterno"
+                  type="text"
+                  value={nomeParticipanteExterno}
+                  onChange={(e) =>
+                    setNomeParticipanteExterno(e.target.value)
+                  }
+                  placeholder="Introduza o nome completo"
+                  maxLength={150}
+                  disabled={carregandoDados}
+                />
+
+                <p className="muted">
+                  Utilize esta opção para registar uma pessoa que não
+                  possui conta na plataforma.
+                </p>
+              </div>
+            )}
+
+            {/* PAPEL */}
+            <div className="form-group">
+              <label htmlFor="papel">
+                Papel na ocorrência
+              </label>
+
+              <select
+                id="papel"
+                value={papelSelecionado}
+                onChange={(e) =>
+                  setPapelSelecionado(
+                    e.target.value as PapelParticipante,
+                  )
+                }
+                disabled={carregandoDados}
+              >
+                <option value="testemunha">Testemunha</option>
+                <option value="interveniente">Interveniente</option>
+              </select>
+            </div>
+
+            {/* ADICIONAR PARTICIPANTE */}
+            <button
+              type="button"
+              className="btn"
+              onClick={adicionarParticipante}
               disabled={carregandoDados}
             >
-              <option value="">Seleccione um professor</option>
+              Adicionar pessoa
+            </button>
 
-              {professores.map((professor) => (
-                <option key={professor.id} value={professor.id}>
-                  {professor.nome}
-                </option>
-              ))}
-            </select>
-          </div>
+            {/* LISTA DE PARTICIPANTES */}
+            {participantesSelecionados.length > 0 && (
+              <div className="participantes-lista">
+                <h3>Pessoas adicionadas</h3>
 
-          <div className="form-group">
-            <label htmlFor="papel">Papel na ocorrência</label>
-            <select
-              id="papel"
-              value={papelSelecionado}
-              onChange={(e) =>
-                setPapelSelecionado(e.target.value as PapelParticipante)
-              }
-            >
-              <option value="testemunha">Testemunha</option>
-              <option value="interveniente">Interveniente</option>
-            </select>
-          </div>
-
-          <button
-            type="button"
-            className="btn"
-            onClick={adicionarParticipante}
-            disabled={carregandoDados || professores.length === 0}
-          >
-            Adicionar pessoa
-          </button>
-
-          {professores.length === 0 && !carregandoDados && (
-            <p className="muted">
-              Não existem professores disponíveis para seleccionar.
-            </p>
-          )}
-
-          {participantesSelecionados.length > 0 && (
-            <div className="participantes-lista">
-              <h3>Pessoas adicionadas</h3>
-
-              {participantesSelecionados.map((participante) => (
-                <div
-                  className="participante-item"
-                  key={participante.utilizador_id}
-                >
-                  <span>
-                    <strong>{participante.nome}</strong>
-                    {' — '}
-                    {participante.papel === 'testemunha'
-                      ? 'Testemunha'
-                      : 'Interveniente'}
-                  </span>
-
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() =>
-                      removerParticipante(participante.utilizador_id)
-                    }
-                    aria-label={`Remover ${participante.nome}`}
+                {participantesSelecionados.map((participante) => (
+                  <div
+                    className="participante-item"
+                    key={obterChaveParticipante(participante)}
                   >
-                    Remover
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </fieldset>
+                    <span>
+                      <strong>{participante.nome}</strong>
+                      {' — '}
+                      {participante.papel === 'testemunha'
+                        ? 'Testemunha'
+                        : 'Interveniente'}
+                      {!participante.utilizador_id && (
+                        <span className="muted">
+                          {' '}(Sem conta)
+                        </span>
+                      )}
+                    </span>
 
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() =>
+                        removerParticipante(participante)
+                      }
+                      aria-label={`Remover ${participante.nome}`}
+                    >
+                      Remover
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </fieldset>
+        )}
+
+        {/* MENSAGENS */}
         {mensagem && <p role="status">{mensagem}</p>}
+
         {erro && <p role="alert">{erro}</p>}
 
+        {/* SUBMISSÃO */}
         <button
           type="submit"
           className="btn btn-primary"
-          disabled={aRegistar || carregandoDados}
+          disabled={aRegistar || carregandoDados || !perfil}
         >
           {aRegistar ? 'A registar...' : 'Registar ocorrência'}
         </button>
@@ -364,3 +641,4 @@ export function OcorrenciasPage() {
     </section>
   );
 }
+
